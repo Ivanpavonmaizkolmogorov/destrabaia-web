@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Cuando cerráis, el WhatsApp de vuestra clínica sigue atendiendo: recordatorios, cancelaciones y lista de espera.">
+<meta property="og:title" content="El Guardia · Destraba IA">
+<meta property="og:description" content="Cuando cerráis, el WhatsApp de vuestra clínica sigue atendiendo: recordatorios, cancelaciones y lista de espera.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.destrabaia.com/guardia/">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>El Guardia · Destraba IA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una sola columna que lee como el turno de noche de una clínica — de la hora de cierre a la lista de la mañana.
+   El héroe es la conversación real que atiende el guardia mientras la agenda se rellena al lado. */
+:root{
+  --bg:#f3f5f8; --paper:#ffffff; --ink:#122038; --mut:#5a6578; --line:#dde2ea;
+  --night:#14233d; --night2:#1c3052; --on-night:#e9eef7; --on-night-mut:#9fb0cc;
+  --acc:#14a596; --acc-ink:#05332e; --hueco:#e7795a; --ok:#2f9e63; --bubble:#e7f6f3;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1524; --paper:#142037; --ink:#e7edf6; --mut:#9aa8bf; --line:#26344f;
+  --night:#0a1120; --night2:#15233d; --on-night:#e9eef7; --on-night-mut:#93a6c6;
+  --acc:#2cc4b3; --acc-ink:#04241f; --hueco:#f08a6c; --ok:#4cc184; --bubble:#173a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1524; --paper:#142037; --ink:#e7edf6; --mut:#9aa8bf; --line:#26344f;
+  --night:#0a1120; --night2:#15233d; --on-night:#e9eef7; --on-night-mut:#93a6c6;
+  --acc:#2cc4b3; --acc-ink:#04241f; --hueco:#f08a6c; --ok:#4cc184; --bubble:#173a3a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body)}
+.w{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.eyebrow{font:600 .75rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+section{padding-block:clamp(3rem,7vw,5rem)}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+
+/* ---------- héroe: la noche en la clínica ---------- */
+.hero{background:var(--night);color:var(--on-night);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem)}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center;padding-block:1rem 3.5rem}
+.brand{display:flex;justify-content:space-between;align-items:center;font:600 .85rem var(--f-mono);color:var(--on-night-mut);grid-column:1/-1;margin-bottom:1.5rem}
+.brand b{color:var(--on-night);font-family:var(--f-display);font-size:1.05rem;letter-spacing:.01em}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .lead{color:var(--on-night-mut);font-size:1.12rem;max-width:34ch;margin-top:1.1rem}
+.cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--acc);color:var(--acc-ink);font:700 1rem var(--f-body);padding:.95rem 1.3rem;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.cta:hover{filter:brightness(1.06)}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.9rem 1.2rem;align-items:center;margin-top:1.8rem}
+.hero .acts small{color:var(--on-night-mut);font-size:.9rem}
+
+/* la conversación + la agenda */
+.turno{background:var(--night2);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:1rem;display:grid;gap:.9rem;min-width:0}
+.turno .top{display:flex;justify-content:space-between;font:600 .78rem var(--f-mono);color:var(--on-night-mut)}
+.turno .top .live{color:var(--acc)}
+.chat{display:grid;gap:.45rem}
+.msg{max-width:86%;padding:.55rem .75rem;border-radius:14px;font-size:.9rem;line-height:1.4;position:relative}
+.msg time{display:block;font:.68rem var(--f-mono);opacity:.65;margin-top:.2rem;text-align:right}
+.msg.p{background:#2a3d60;color:var(--on-night);justify-self:start;border-bottom-left-radius:4px}
+.msg.g{background:#d7f3ee;color:#0b2b27;justify-self:end;border-bottom-right-radius:4px}
+.msg.g .btns{display:flex;gap:.35rem;margin-top:.45rem;flex-wrap:wrap}
+.msg.g .btns span{background:#fff;color:#0b6f63;border-radius:8px;padding:.2rem .55rem;font-size:.8rem;font-weight:600}
+.agenda{border-top:1px dashed rgba(255,255,255,.15);padding-top:.8rem;display:grid;gap:.3rem;font:.8rem var(--f-mono)}
+.slot{display:grid;grid-template-columns:3.4rem 1fr auto;gap:.6rem;align-items:center;padding:.35rem .5rem;border-radius:8px;color:var(--on-night-mut)}
+.slot .who{color:var(--on-night);font-family:var(--f-body);font-size:.85rem}
+.slot.free{background:rgba(231,121,90,.14);color:var(--hueco)}
+.slot.free .who{color:var(--hueco)}
+.slot.fill{background:rgba(44,196,179,.14)}
+.slot .tag{font-size:.68rem;padding:.1rem .45rem;border-radius:99px;border:1px solid currentColor}
+@media (prefers-reduced-motion:no-preference){
+  .msg,.slot.fill{animation:in .5s ease both}
+  .chat .msg:nth-child(2){animation-delay:.25s}.chat .msg:nth-child(3){animation-delay:.5s}.chat .msg:nth-child(4){animation-delay:.75s}
+  .slot.fill{animation-delay:1s}
+  @keyframes in{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- bloques ---------- */
+.intro{display:grid;gap:.8rem;max-width:62ch;margin-bottom:2rem}
+.intro p{color:var(--mut);font-size:1.05rem}
+.video{aspect-ratio:16/9;max-width:100%;border-radius:var(--r);background:
+  repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 55%,transparent) 14px 15px),var(--paper);
+  border:1px solid var(--line);display:grid;place-items:center;text-align:center;padding:1rem}
+.video .in{display:grid;gap:.4rem;justify-items:center}
+.video .play{width:58px;height:58px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.video .play::after{content:"";border-left:16px solid var(--acc-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.video b{font-family:var(--f-display);font-size:1.1rem}
+.video small{color:var(--mut);font:.78rem var(--f-mono)}
+
+/* la noche, por horas */
+.noche{display:grid;gap:0;border-left:2px solid var(--line);margin-left:.4rem}
+.h{display:grid;grid-template-columns:4.6rem 1fr;gap:1rem;padding:1rem 0 1rem 1.2rem;position:relative}
+.h::before{content:"";position:absolute;left:-7px;top:1.35rem;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--acc)}
+.h time{font:600 .95rem var(--f-mono);color:var(--acc);padding-top:.1rem}
+.h p{color:var(--mut);max-width:60ch}
+.h h3{margin-bottom:.25rem}
+
+/* lo que no hace */
+.no{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.2rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1.2rem 2rem}
+.no div{display:grid;gap:.3rem;min-width:0}
+.no h3::before{content:"✕";color:var(--hueco);margin-right:.5rem;font-family:var(--f-mono)}
+.no p{color:var(--mut);font-size:.95rem}
+.no .full{grid-column:1/-1}
+
+
+/* caso + quién */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.dos > div{display:grid;gap:.9rem;align-content:start;min-width:0}
+.dos p{color:var(--mut)}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1rem;font-size:.95rem}
+.datos dt{font:600 .8rem var(--f-mono);color:var(--mut);padding-top:.15rem}
+.datos dd{margin:0}
+.pend{font:.75rem var(--f-mono);color:var(--hueco)}
+
+/* precio */
+.precio{display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--night);color:var(--on-night);border-radius:20px;padding:clamp(1.5rem,4vw,2.5rem)}
+.precio .n{font:800 clamp(2.6rem,7vw,3.8rem)/1 var(--f-display)}
+.precio .n small{font:500 1rem var(--f-body);color:var(--on-night-mut);display:block;margin-top:.4rem}
+.precio ul{margin:0;padding-left:1.1rem;color:var(--on-night-mut);display:grid;gap:.35rem}
+.precio ul b{color:var(--on-night)}
+
+/* formulario */
+form{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.2rem,3vw,2rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+form .full{grid-column:1/-1}
+label{display:grid;gap:.35rem;font-size:.85rem;font-weight:600;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;width:100%}
+textarea{min-height:5rem;resize:vertical}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-weight:500}
+.check input{width:auto;margin-top:.3rem}
+.trampa{position:absolute;left:-9999px}
+.estado{font-size:.95rem}
+.estado.ok{color:var(--ok)}.estado.err{color:var(--hueco)}
+footer{padding-block:2rem 3rem;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line)}
+footer .w{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+
+@media (max-width:760px){
+  .hero .w,.dos,.no,.precio,form{grid-template-columns:1fr}
+  .hero .w{padding-block:.5rem 2.5rem}
+}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <div class="w">
+    <div class="brand"><b>El Guardia</b><span>por Destraba IA</span></div>
+    <div>
+      <p class="eyebrow">Para clínicas de fisioterapia</p>
+      <h1 style="margin-top:.8rem">Cuando cerráis, <em>vuestro WhatsApp sigue atendiendo</em>.</h1>
+      <p class="lead">Recuerda las citas, recoloca las cancelaciones y ofrece cada hueco a quien de la lista de espera le encaja. El lunes, en vez de veinte WhatsApp, una lista.</p>
+      <div class="acts">
+        <a class="cta" href="#demo">Pedir una demo de 20 minutos</a>
+        <small>La enseño en una clínica de prueba montada como la vuestra.</small>
+      </div>
+    </div>
+    <div class="turno" aria-label="Ejemplo de lo que pasa un martes por la noche">
+      <div class="top"><span>Martes · 21:47 · clínica cerrada</span><span class="live">● de guardia</span></div>
+      <div class="chat">
+        <div class="msg p">Hola, mañana no puedo ir a las 10:30 😔<time>21:47</time></div>
+        <div class="msg g">Sin problema, Marta. ¿Prefieres cambiarla? Con Laura tengo jueves 17:00 o viernes 9:30.
+          <div class="btns"><span>Jueves 17:00</span><span>Viernes 9:30</span><span>Anular</span></div><time>21:47</time></div>
+        <div class="msg p">Jueves perfecto<time>21:49</time></div>
+        <div class="msg g">Hecho. Y tu hueco de mañana se lo ofrezco a quien lo está esperando. 🙌<time>21:49</time></div>
+      </div>
+      <div class="agenda" aria-label="Agenda de Laura, miércoles">
+        <div class="slot"><span>09:30</span><span class="who">Pedro G.</span><span></span></div>
+        <div class="slot free"><span>10:30</span><span class="who">Hueco · 30 min</span><span class="tag">ofrecido 21:50</span></div>
+        <div class="slot fill"><span>10:30</span><span class="who">Rosa M. · lista de espera</span><span class="tag">lo coge 22:14</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section><div class="w">
+    <div class="intro">
+      <p class="eyebrow">Míralo funcionar · 1 minuto</p>
+      <h2>Una cancelación, de principio a fin</h2>
+      <p>Cómo atiende una cancelación, cómo ofrece el hueco a la lista de espera y qué os llega por la mañana.</p>
+    </div>
+    <div class="video" id="v-demo"><div class="in"><span class="play" aria-hidden="true"></span><b>Demo en 60 segundos</b><small>vídeo 1 de 3 · se graba esta semana</small></div></div>
+  </div></section>
+
+  <section style="background:var(--paper);border-block:1px solid var(--line)"><div class="w dos">
+    <div>
+      <p class="eyebrow">El primer caso</p>
+      <h2>Una clínica de fisioterapia en la Subbética</h2>
+      <dl class="datos">
+        <dt>Antes</dt><dd>Recordatorios uno a uno y los domingos cruzando huecos a mano</dd>
+        <dt>Ahora</dt><dd>El guardia lleva las noches y los fines de semana; por la mañana, una lista</dd>
+      </dl>
+      <p class="pend">Cifras del primer mes, sin datos de pacientes: en cuanto se cierre.</p>
+      <div class="video"><div class="in"><span class="play" aria-hidden="true"></span><b>Lo cuentan ellos</b><small>vídeo 2 de 3 · 90 segundos</small></div></div>
+    </div>
+    <div>
+      <p class="eyebrow">Quién está detrás</p>
+      <h2>Iván Pavón</h2>
+      <p>Soy actuario: mi oficio es medir el riesgo y ponerle números a lo que parece intuición. Ahora lo uso para entrar en un negocio pequeño, ver dónde se le escapan el tiempo y el dinero, y arreglarlo con software e IA hechos a su medida.</p>
+      <p>El Guardia lo diseñé con una clínica, decisión a decisión, y sigue mejorando con lo que piden.</p>
+      <div class="video"><div class="in"><span class="play" aria-hidden="true"></span><b>Quién soy y cómo trabajo</b><small>vídeo 3 de 3 · 45 segundos</small></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="intro">
+      <p class="eyebrow">Una noche de guardia</p>
+      <h2>Lo que hace mientras estáis fuera</h2>
+    </div>
+    <div class="noche">
+      <div class="h"><time>20:00</time><div><h3>Cerráis y empieza a trabajar</h3><p>Lee la agenda antes de tocar nada. Si un hueco no está claro, lo congela y no se lo ofrece a nadie.</p></div></div>
+      <div class="h"><time>20:05</time><div><h3>Recordatorios con dos botones</h3><p>«Confirmo» o «no puedo ir». Si el paciente escribe con sus palabras o manda un audio, lo entiende o os lo pasa tal cual.</p></div></div>
+      <div class="h"><time>21:47</time><div><h3>Una cancelación no se pierde</h3><p>Antes de anularla, le ofrece cambiarla a horas de su mismo fisio. El paciente se queda y su hora queda libre.</p></div></div>
+      <div class="h"><time>21:50</time><div><h3>El hueco va a la lista de espera, de uno en uno</h3><p>Solo a quien le sirve: su fisio, su franja y una duración que quepa. Primero a quien le casa exacta, y después en el orden de vuestra lista, que lo decidís vosotros. El hueco es del primero que dice que sí, y a los demás se les avisa sin que pierdan su sitio.</p></div></div>
+      <div class="h"><time>08:30</time><div><h3>Por la mañana, una lista</h3><p>Lo que hay que pasar a vuestro programa de agenda: día, hora, fisio, paciente y teléfono. Debajo, quién no ha confirmado.</p></div></div>
+    </div>
+  </div></section>
+
+  <section><div class="w">
+    <div class="intro">
+      <p class="eyebrow">Dicho antes de empezar</p>
+      <h2>Lo que no hace</h2>
+      <p>Mejor saberlo ahora que descubrirlo dentro de un mes.</p>
+    </div>
+    <div class="no">
+      <div><h3>No escribe en vuestro programa de agenda</h3><p>Os deja la lista y la pasáis vosotros. Así nunca hay dos manos sobre la misma agenda.</p></div>
+      <div><h3>Con la clínica abierta, no decide</h3><p>Si alguien cancela estando vosotros dentro, os avisa y no toca nada.</p></div>
+      <div><h3>No coge el teléfono</h3><p>Trabaja en WhatsApp. Las llamadas siguen sonando igual que hoy.</p></div>
+      <div><h3>No promete cuántos huecos se llenan</h3><p>Depende de que la gente conteste. Lo que sí desaparece desde que arranca son los recordatorios a mano y los veinte WhatsApp del lunes.</p></div>
+      <div class="full"><h3>No da consejo médico</h3><p>Si alguien escribe con un dolor fuerte, le remite al 112 y os lo deja marcado para lo primero de la mañana.</p></div>
+    </div>
+  </div></section>
+
+
+  <section><div class="w">
+    <div class="precio">
+      <div class="n">200 €<small>al mes + IVA</small></div>
+      <ul>
+        <li><b>Sin permanencia.</b> Se cancela cuando queráis, a final de mes.</li>
+        <li><b>Cada semana, un resumen</b> de lo que ha hecho: recordatorios, cancelaciones atendidas y huecos ofrecidos y cubiertos.</li>
+        <li><b>Puesta en marcha aparte</b>, según vuestro programa de agenda. Os doy precio cerrado en la demo.</li>
+        <li><b>El número de WhatsApp va a nombre de la clínica</b> y se queda con vosotros.</li>
+        <li><b>Los mensajes de Meta</b> se pasan a coste, sin margen. Dependen de cuántas citas tengáis.</li>
+        <li><b>Cuándo arranca:</b> en cuanto Meta aprueba el número y los mensajes, y está conectado vuestro programa. En la demo os doy plazos reales.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section id="demo" style="background:var(--paper);border-top:1px solid var(--line)"><div class="w">
+    <div class="intro">
+      <p class="eyebrow">20 minutos, sin compromiso</p>
+      <h2>Pide la demo</h2>
+      <p>Te escribo por WhatsApp para quedar. En la demo vemos vuestra agenda real y te digo con franqueza si os encaja o no.</p>
+    </div>
+    <form id="f" novalidate>
+      <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
+      <label>Teléfono (WhatsApp)<input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label>Clínica<input id="f-negocio" name="negocio" autocomplete="organization"></label>
+      <label>¿Quién te ha pasado esta página?<input id="f-ref" name="ref" placeholder="Opcional"></label>
+      <label class="full">¿Qué es lo que más tiempo os quita hoy?<textarea id="f-dolor" name="dolor" placeholder="Recordatorios, huecos que se quedan vacíos, mensajes del fin de semana…"></textarea></label>
+      <input class="trampa" id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check full"><input id="f-ok" type="checkbox" name="consentimiento" required>Acepto que Destraba IA guarde estos datos para contactarme sobre esta demo. Nada más, y se borran si lo pido.</label>
+      <div class="full" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
+        <button class="cta" type="submit">Quiero la demo</button>
+        <span class="estado" id="f-estado" role="status"></span>
+      </div>
+    </form>
+  </div></section>
+</main>
+
+<footer><div class="w"><span>El Guardia · Destraba IA · Iván Pavón Maíz · Cabra (Córdoba)</span><span>ivan@destrabaia.com</span></div></footer>
+
+<script>window.GUARDIA_ENDPOINT = 'https://facturas.destrabaia.com/api/facturas/leads/entrada';
+
+
+// UTM: de dónde viene la visita. Cada enlace que se reparte lleva los suyos, p. ej.
+//   ?utm_source=whatsapp&utm_medium=referido&utm_campaign=grupo-clinicas&utm_content=nombre-de-quien-lo-pasa
+//   ?utm_source=instagram&utm_medium=bio   ·   ?utm_source=instagram&utm_medium=post&utm_content=video-demo
+// Se guardan al llegar (por si navega por la página) y viajan con el lead al CRM, en su «fuente».
+const UTM_CLAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+(() => { try {
+  const q = new URLSearchParams(location.search), u = {};
+  UTM_CLAVES.forEach(k => { const x = (q.get(k) || '').trim().slice(0, 60); if (x) u[k] = x; });
+  if (Object.keys(u).length) sessionStorage.setItem('guardia_utm', JSON.stringify(u));
+} catch {} })();
+function utm() { try {
+  const u = JSON.parse(sessionStorage.getItem('guardia_utm') || '{}');
+  return UTM_CLAVES.filter(k => u[k]).map(k => k.slice(4) + '=' + u[k]).join(' ');
+} catch { return ''; } }
+
+// En la web de verdad el formulario va a /api/facturas/leads/entrada (el CRM de la app) y avisa por Telegram.
+// En esta vista previa no se envía nada.
+const ENDPOINT = window.GUARDIA_ENDPOINT || null;
+const f = document.getElementById('f'), st = document.getElementById('f-estado');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  if (!v('f-nombre') || !v('f-tel')) { st.className = 'estado err'; st.textContent = 'Falta tu nombre o tu teléfono.'; return; }
+  if (!document.getElementById('f-ok').checked) { st.className = 'estado err'; st.textContent = 'Marca la casilla de los datos para poder escribirte.'; return; }
+  const datos = { nombre: v('f-nombre'), telefono: v('f-tel'), negocio: v('f-negocio'), dolor: v('f-dolor'),
+    fuente: (utm() || 'Página del Guardia').slice(0, 120), recomendado_por: v('f-ref').slice(0, 80),
+    consentimiento: 'si', web: v('f-web') };
+  if (!ENDPOINT) { st.className = 'estado ok'; st.textContent = 'Vista previa: en la web real esto te llegaría al momento por Telegram.'; return; }
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'No se ha podido enviar');
+    f.reset(); st.className = 'estado ok'; st.textContent = '¡Recibido! Te escribo por WhatsApp hoy o mañana.';
+  } catch (err) { st.className = 'estado err'; st.textContent = err.message + '. Escríbeme a ivan@destrabaia.com.'; }
+});
+</script>
+
+</body>
+</html>
