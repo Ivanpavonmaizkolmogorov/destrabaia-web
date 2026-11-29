@@ -252,7 +252,13 @@ footer .w{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-bet
       <label>Teléfono (WhatsApp)<input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
       <label>Clínica<input id="f-negocio" name="negocio" autocomplete="organization"></label>
       <label>¿Quién te ha pasado esta página?<input id="f-ref" name="ref" placeholder="Opcional"></label>
-      <label class="full">¿Qué es lo que más tiempo os quita hoy?<textarea id="f-dolor" name="dolor" placeholder="Recordatorios, huecos que se quedan vacíos, mensajes del fin de semana…"></textarea></label>
+      <label>¿Qué programa de agenda usáis?<select id="f-prog" name="programa">
+        <option value="">Elige (opcional)</option><option value="organizate">Organízate</option>
+        <option value="otro">Otro programa</option><option value="papel">Papel o Excel</option><option value="nose">No lo sé</option></select></label>
+      <label>¿Cuántos fisios sois?<select id="f-fisios" name="fisios">
+        <option value="">Elige (opcional)</option><option value="1">1</option><option value="2-3">2–3</option>
+        <option value="4-6">4–6</option><option value="7+">7 o más</option></select></label>
+      <label class="full" id="f-cual-l" hidden>¿Cuál?<input id="f-cual" name="programa_cual" placeholder="Nombre del programa"></label>
       <input class="trampa" id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="check full"><input id="f-ok" type="checkbox" name="consentimiento" required>Acepto que Destraba IA guarde estos datos para contactarme sobre esta demo. Nada más, y se borran si lo pido.</label>
       <div class="full" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center">
@@ -286,13 +292,14 @@ function utm() { try {
 // En esta vista previa no se envía nada.
 const ENDPOINT = window.GUARDIA_ENDPOINT || null;
 const f = document.getElementById('f'), st = document.getElementById('f-estado');
+document.getElementById('f-prog').addEventListener('change', e => { document.getElementById('f-cual-l').hidden = e.target.value !== 'otro'; });
 f.addEventListener('submit', async (e) => {
   e.preventDefault();
   const v = id => document.getElementById(id).value.trim();
   if (!v('f-nombre') || !v('f-tel')) { st.className = 'estado err'; st.textContent = 'Falta tu nombre o tu teléfono.'; return; }
   if (!document.getElementById('f-ok').checked) { st.className = 'estado err'; st.textContent = 'Marca la casilla de los datos para poder escribirte.'; return; }
-  const datos = { nombre: v('f-nombre'), telefono: v('f-tel'), negocio: v('f-negocio'), dolor: v('f-dolor'),
-    fuente: (utm() || 'Página del Guardia').slice(0, 120), recomendado_por: v('f-ref').slice(0, 80),
+  const datos = { nombre: v('f-nombre'), telefono: v('f-tel'), negocio: v('f-negocio'),     fuente: (utm() || 'Página del Guardia').slice(0, 120), recomendado_por: v('f-ref').slice(0, 80),
+    programa: v('f-prog'), programa_cual: v('f-prog') === 'otro' ? v('f-cual').slice(0, 80) : '', fisios: v('f-fisios'),
     consentimiento: 'si', web: v('f-web') };
   if (!ENDPOINT) { st.className = 'estado ok'; st.textContent = 'Vista previa: en la web real esto te llegaría al momento por Telegram.'; return; }
   try {
