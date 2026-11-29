@@ -11,6 +11,10 @@ import pathlib
 RAIZ = pathlib.Path(__file__).parent
 FORMULARIO = 'https://facturas.destrabaia.com/api/facturas/leads/entrada'
 DOMINIO = 'www.destrabaia.com'
+#: Contador de visitas sin cookies (GoatCounter, cuenta «destrabaia»): no hace falta aviso de cookies. Cuenta visitas por
+#: página y por campaña (`utm_campaign`), que es donde va el código neutro de cada referido (r01, r02…).
+CONTADOR = ('<script data-goatcounter="https://destrabaia.goatcounter.com/count" async '
+            'src="https://gc.zgo.at/count.js"></script>')
 
 CABECERA = """<!doctype html>
 <html lang="es">
@@ -31,7 +35,7 @@ def pagina(fragmento, titulo, desc, ruta):
     cabeza, cuerpo = fragmento[:corte], fragmento[corte:]
     cuerpo = cuerpo.replace('<script>', '<script>window.GUARDIA_ENDPOINT = %r;\n' % FORMULARIO, 1)
     return (CABECERA.format(titulo=titulo, desc=desc, dominio=DOMINIO, ruta=ruta) + cabeza +
-            '</head>\n<body>\n' + cuerpo + '\n</body>\n</html>\n')
+            '</head>\n<body>\n' + cuerpo + '\n' + CONTADOR + '\n</body>\n</html>\n')
 
 
 def main():
