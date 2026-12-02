@@ -6,6 +6,7 @@
 el esqueleto HTML y la dirección del formulario. **Nada apunta a una IP**: el formulario va a facturas.destrabaia.com,
 así que mudar el servidor es cambiar ese nombre en DonDominio y la web ni se entera.
 """
+import json
 import pathlib
 
 RAIZ = pathlib.Path(__file__).parent
@@ -38,8 +39,31 @@ def pagina(fragmento, titulo, desc, ruta):
             '</head>\n<body>\n' + cuerpo + '\n' + CONTADOR + '\n</body>\n</html>\n')
 
 
+#: La escena del fin de semana (seis momentos, mensajes, agenda y lista de espera) vive en fuentes/escena.json, y de
+#: ahí sale también el vídeo del móvil (videosclaude: `node scripts/finde.mjs`). Aquí se escribe dentro del fragmento,
+#: entre las dos marcas, para que el fragmento siga viéndose solo (como artifact) y la página no dependa de un fetch.
+MARCA_INI = '// ESCENA:inicio'
+MARCA_FIN = '// ESCENA:fin'
+
+
+def con_escena(fragmento):
+    escena = json.loads((RAIZ / 'fuentes' / 'escena.json').read_text(encoding='utf-8'))
+    datos = {k: escena[k] for k in ('agendas', 'esperas', 'tareas', 'momentos')}
+    js = ('{0} · GENERADO por construir.py desde fuentes/escena.json. No se edita aquí: se edita el JSON.\n'
+          'const ESCENA={1};\n'
+          'const TAREAS=ESCENA.tareas,_A=ESCENA.agendas,_E=ESCENA.esperas;\n'
+          'const M=ESCENA.momentos.map(m=>Object.assign({{}},m,{{ag:_A[m.ag],es:_E[m.es],'
+          'agk:m.agk&&m.agk.map(([n,k])=>[n,_A[k]]),esk:m.esk&&m.esk.map(([n,k])=>[n,_E[k]])}}));\n'
+          ).format(MARCA_INI, json.dumps(datos, ensure_ascii=False, separators=(',', ':')))
+    i = fragmento.index(MARCA_INI)
+    j = fragmento.index(MARCA_FIN, i)
+    return fragmento[:i] + js + fragmento[j:]
+
+
 def main():
-    g = (RAIZ / 'fuentes' / 'guardia.html').read_text(encoding='utf-8')
+    fuente = RAIZ / 'fuentes' / 'guardia.html'
+    g = con_escena(fuente.read_text(encoding='utf-8'))
+    fuente.write_text(g, encoding='utf-8', newline='\n')
     (RAIZ / 'guardia').mkdir(exist_ok=True)
     (RAIZ / 'guardia' / 'index.html').write_text(pagina(
         g, 'El Guardia · Destraba IA',

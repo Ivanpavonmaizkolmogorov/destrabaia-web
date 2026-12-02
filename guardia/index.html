@@ -108,13 +108,20 @@ a{color:inherit}
 .ag ol li{transition:background-color .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1),opacity .45s}
 .ag li.toca{box-shadow:inset 0 0 0 2px var(--act)}
 .ag li.hole.toca{box-shadow:inset 0 0 0 2px var(--ink)}
-#esl li{grid-template-columns:minmax(0,1fr) auto}
+#esl li{grid-template-columns:1.4em minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:1px;align-items:baseline;background:var(--bg);box-shadow:inset 0 -1px 0 #dde5e2;padding:8px 6px}
+#esl .o{grid-row:span 2;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+#esl .n{font-weight:600}
+#esl .s{grid-column:2/4;font-size:13px;color:var(--soft);white-space:normal}
 #esl li.le .s{color:var(--ok);font-weight:600}
-#esl li.no{opacity:.5}
-#esl li.ofrecido{background:var(--hueco)}
-#esl li.fuera{opacity:.55}
-#esl li.fuera .n{text-decoration:line-through}
-#esl li.nuevo{background:#d6f1e2}
+#esl li.no{opacity:.45}
+#esl li.nuevo{background:#eef8f2}
+#esl li.le{background:#fdf3ec}
+#esl li.fuera{background:#eef8f2}
+.pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:var(--paper2);color:var(--soft);transition:background-color .45s,color .45s,box-shadow .45s}
+.pill.en_cola{background:transparent;color:#8c6214;box-shadow:inset 0 0 0 1.5px #c9922e}
+.pill.ofrecido{background:#c9922e;color:var(--ink)}
+.pill.citado{background:var(--ok);color:#fff}
+.ag .cabes{grid-template-columns:1.4em minmax(0,1fr) auto;padding:0 6px 4px}
 #esl li.oculto{visibility:hidden}
 .viaje{position:absolute;left:0;top:0;z-index:3;opacity:0;pointer-events:none;padding:10px 16px;background:var(--hueco);color:var(--ink);font:700 16px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
 /* agenda fragment */
@@ -256,6 +263,7 @@ input:focus,select:focus{border-color:var(--act)}
  .row{grid-template-columns:minmax(0,1fr) auto}
  .row .k{grid-column:1/-1;font-size:18px}
 }
+@media(max-width:620px){.vs{grid-template-columns:1fr}.vs .antes{padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* maqueta 2-dic: hero más largo, vídeo en el móvil, para quién */
 .hero h1{font-size:clamp(36px,5.6vw,92px)}
@@ -294,15 +302,15 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <header class="top">
  <a class="mark" href="#arriba">El Guardia <span>· Destraba IA</span></a>
  <nav class="nav" aria-label="Secciones">
-  <a href="#noche">El fin de semana</a><a href="#para">Para quién</a><a href="#lista">La lista de la mañana</a><a href="#limites">Lo que no hace</a><a href="#precio">Cómo se contrata</a>
+  <a href="#noche">El fin de semana</a><a href="#para">Para quién</a><a href="#lista">Al volver</a><a href="#limites">Lo que no hace</a><a href="#precio">Cómo se contrata</a>
  </nav>
  <a class="btn" href="#demo">Pedir demo</a>
 </header>
 
 <main id="arriba">
 <section class="hero">
- <h1><span class="l"><span>Con la clínica cerrada, nadie se queda sin respuesta</span></span><span class="l"><span>y ningún hueco espera al lunes.</span></span></h1>
- <p class="lead">El Guardia atiende el WhatsApp de vuestra clínica de fisioterapia cuando no hay nadie en el mostrador. Recuerda las citas, recoloca las cancelaciones y ofrece cada hueco a quien lo está esperando. Cuando volvéis, una lista os dice qué ha pasado con cada mensaje.</p>
+ <h1><span class="l"><span>Os vais a casa.</span></span><span class="l"><span>La clínica sigue atendiendo.</span></span></h1>
+ <p class="lead">Cuando cierra el mostrador, El Guardia contesta el WhatsApp de vuestra clínica de fisioterapia como lo haría vuestra recepción: con la cita, el fisio y la hora de cada paciente. Nadie espera al lunes para saber si tiene hora, y al volver sabéis exactamente qué hay que hacer.</p>
  <div class="act">
   <a class="btn" href="#demo">Ver una demo de 20 minutos</a>
   <small>Os lo enseño en una clínica de prueba montada como la vuestra.</small>
@@ -312,7 +320,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <section class="night" id="noche" aria-labelledby="t-noche">
  <div class="sticky">
  <div class="nhead">
-  <h2 id="t-noche">Un fin de semana con el mostrador cerrado</h2>
+  <h2 id="t-noche">Un fin de semana sin mirar el móvil de la clínica</h2>
   <p id="nhint">Pulsa cada momento: lo que dolía, qué contesta el guardia por WhatsApp y cómo cambia la agenda de Laura, una de las fisios.</p>
  </div>
  <div class="bar" id="bar" role="group" aria-label="Momentos del fin de semana"></div>
@@ -323,14 +331,14 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
    <div class="ag" id="ag"></div>
   </div>
  </div>
- <p class="sample">Pacientes y fisios de ejemplo. Los mensajes son los que dice el guardia, copiados de la clínica de prueba. Las frases sueltas bajo cada momento son casos reales de una clínica, sin nombres.</p>
+ <p class="sample">Pacientes y fisios de ejemplo. Los mensajes son los que dice el guardia, copiados de la clínica de prueba.</p>
  </div>
 </section>
 
 <section class="morning" id="lista" aria-labelledby="t-lista">
  <div class="mhead">
-  <h2 id="t-lista">Lo que os encontráis al volver</h2>
-  <p>Lo que hay que pasar a vuestro programa de agenda, ya ordenado. Día, hora, fisio, paciente y teléfono. Pulsa una fila.</p>
+  <h2 id="t-lista">El lunes empieza ordenado</h2>
+  <p>Antes del primer paciente ya sabéis qué pasó el fin de semana y qué falta: día, hora, fisio, paciente y teléfono, en el orden en que se pasa a la agenda. Pulsa una fila.</p>
  </div>
  <div class="board" id="board" data-ui></div>
  <p class="bsample">Lista de ejemplo, con nombres y teléfonos inventados.</p>
@@ -379,7 +387,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <section class="price" id="precio" aria-label="Cómo se contrata">
  <div class="pf a">
   <h2>Cada mes</h2>
-  <p class="for">Para una clínica con agenda en un programa y un WhatsApp que se queda solo al cerrar.</p>
+  <p class="for">Para una clínica que quiere cerrar sabiendo que sus pacientes siguen atendidos.</p>
   <p class="inc">Las noches y los fines de semana atendidos, la lista de cada mañana y un resumen semanal de lo que ha hecho: recordatorios, cancelaciones atendidas y huecos ofrecidos y cubiertos.</p>
   <p class="inc">Sin permanencia: se cancela a final de mes. Los mensajes de Meta se pasan a coste, sin margen. El número de WhatsApp va a nombre de la clínica y, si un día lo dejáis, se queda con vosotros.</p>
   <div class="num"><a class="btn" href="#demo">Pedir la demo</a></div>
@@ -422,62 +430,11 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <script>window.GUARDIA_ENDPOINT = 'https://facturas.destrabaia.com/api/facturas/leads/entrada';
 
 {
-const AGB={'9:30':['Luis G.','sin confirmar'],'10:30':['Carmen V.','sin confirmar'],'11:00':['Marta R.','sin confirmar'],'18:45':['Libre','sin nadie','']};
-const AGC=Object.assign({},AGB,{'10:30':['Carmen V.','confirmada','ok']});
-const AGH=Object.assign({},AGC,{'11:00':['Hueco · 30 min','libre','hole']});
-const AGR=Object.assign({},AGH,{'11:00':['Rosa M.','de la lista','new']});
-const AGA=Object.assign({},AGR,{'18:45':['Ana P.','nueva','new']});
-const E0=[['Rosa M.','mañanas'],['Pablo S.','sólo tardes'],['Marta R.','','oculto']];
-const EM=[['Rosa M.','mañanas'],['Pablo S.','sólo tardes'],['Marta R.','cualquier hora','nuevo']];
-const EH=[['Rosa M.','mañanas · le sirve','le'],['Pablo S.','sólo tardes · no le sirve','no'],['Marta R.','es la suya','no']];
-const EO=[['Rosa M.','se lo ofrece','ofrecido'],['Pablo S.','sólo tardes · no le sirve','no'],['Marta R.','es la suya','no']];
-const EF=[['Rosa M.','lo cogió','fuera'],['Pablo S.','sólo tardes'],['Marta R.','cualquier hora']];
-const TAREAS=[
- ['Quitar','Marta R.','lun 11:00','la soltó; sigue en la lista de espera'],
- ['Meter','Rosa M.','lun 11:00','cogió el hueco de Marta'],
- ['Meter','Ana P.','lun 18:45','tirón en la espalda; eligió esa hora'],
- ['Llamar','Número nuevo','','quiere anular y no dice cuál'],
- ['Avisar','Luis G.','lun 9:30','no contestó al recordatorio']
-];
-const M=[
- {id:'llaves',at:'Viernes',lab:'Se va el mostrador',dur:40,
-  pain:'Al cerrar, el WhatsApp de la clínica se queda solo. O alguien lo mira desde casa, o los mensajes esperan al día siguiente.',
-  t:'Coge las llaves cuando se va el mostrador',
-  p:'A la hora que tenga vuestro mostrador ese día, no a una fija. Lee la agenda de verdad, la de los catorce días siguientes, y no escribe nunca en ella.',
-  wa:[],ag:AGB,es:E0},
- {id:'rec',at:'Sáb 19:00',lab:'Recordatorios',dur:60,row:'10:30',
-  pain:'Los recordatorios se mandan a mano, uno a uno, o con una aplicación que muchos pacientes no se bajan.',
-  t:'Cada recordatorio, leído de la agenda',
-  p:'Sale solo por WhatsApp, que lo tiene casi todo el mundo, con el día, la hora y el fisio de esa cita. Dos botones, y si contestan con sus palabras, lo entiende.',
-  wa:[{w:'g',x:'Pasado mañana tienes cita, Carmen 👋 Te la recordamos: lunes a las 10:30 con Laura.',bt:['Confirmo','No puedo ir'],h:'sáb 19:00'},{w:'p',x:'Confirmo',h:'sáb 19:12'}],chat:'Carmen V.',
-  ag:AGB,agk:[[2,AGC]],es:E0},
- {id:'canc',at:'Dom 21:47',lab:'«No puedo ir»',dur:50,row:'11:00',
-  pain:'«Anúlame la cita» llega con la clínica cerrada. Se lee tarde o se olvida, y el fisio espera a alguien que no viene.',
-  t:'Un «no puedo» se resuelve esa misma noche',
-  p:'Pregunta qué hace con ella y busca otra hora con su fisio. Si no hay, le deja elegir si la guarda o la suelta.',
-  real:'Un domingo a las 19:09, a un recordatorio: «me acaban de cambiar el turno, tendría que ser por las mañanas». A las 19:14 ya tenía hora el lunes por la mañana, una que alguien había soltado el sábado.',
-  wa:[{w:'p',x:'buenas tardes el lunes no puedo ir a la cita de las 11 q me ha salido una cosa del medico',h:'dom 21:47'},{w:'g',x:'Vaya 😕\n📅 Lunes · 11:00 con Laura\n\n¿Qué hago con ella?',bt:['Cámbiamela','Anúlala','Déjala como está'],h:'dom 21:47'},{w:'p',x:'Cámbiamela',h:'dom 21:48'},{w:'g',x:'Con Laura ya no me queda nada estos días 😕 Te dejo en la lista y te aviso en cuanto se caiga algo.\n\nSi la sueltas se la puedo dar a otro, pero te quedas sin ella.\n¿Te la guardo o la sueltas?',bt:['Guárdamela','La suelto'],h:'dom 21:48'},{w:'p',x:'La suelto',h:'dom 21:49'},{w:'g',x:'Hecho 👍 La tuya se la ofrezco a quien la esté esperando. Tú quedas en la lista de espera.',h:'dom 21:49'}],chat:'Marta R.',
-  ag:AGC,agk:[[5,AGH]],es:E0,esk:[[6,EM]]},
- {id:'hueco',at:'Dom 22:04',lab:'El hueco',dur:50,h:1,row:'11:00',viaje:1,
-  pain:'Cuando alguien anula de noche, por la mañana ya es tarde para llamar a la lista de espera. La hora se queda vacía.',
-  t:'El hueco va a quien lo estaba esperando',
-  p:'Sólo a quien le sirve: su fisio y una duración que quepa. Se ofrece de uno en uno, y el hueco es del primero que dice que sí.',
-  real:'Un domingo a las 20:05 alguien anula su cita del martes. A las 20:20 el guardia se la ofrece a quien la esperaba, y a las 20:33 está cubierta. Veintiocho minutos, con la clínica cerrada.',
-  wa:[{w:'g',hl:'lunes a las 11:00 · 30 min',x:'Hola Rosa 👋 Se ha quedado un hueco con Laura: lunes a las 11:00 · 30 min\n¿Te viene bien? Si no puedes, dímelo sin problema: sigues en la lista y en el mismo sitio.',bt:['Lo cojo','No puedo'],h:'dom 22:04'},{w:'p',x:'Lo cojo',h:'dom 22:11'},{w:'g',x:'¡Genial, Rosa! 👍\n✅ Nueva: lunes · 11:00 con Laura',h:'dom 22:11'}],chat:'Rosa M. · lista de espera',
-  ag:AGH,agk:[[2,AGR]],es:EH,esk:[[1,EO],[2,EF]]},
- {id:'dolor',at:'Dom 23:05',lab:'Con dolor',dur:45,row:'18:45',
-  pain:'«¿Me das hora?» con la espalda bloqueada, de noche. Nadie contesta hasta el día siguiente, y busca otra clínica.',
-  t:'Con dolor, una hora en un minuto',
-  p:'Le enseña lo que hay libre de verdad y reserva lo que elige. No da consejo médico: lo trata como lo que es, una cita.',
-  real:'Un lunes a las 8:01, antes de abrir: «Tengo un fuerte dolor de espalda». A las 8:03 tenía cita para las 9:00 de esa misma mañana.',
-  wa:[{w:'p',x:'Me puedes dar una cita, es que me ha dado un tirón en la espalda y me duele hasta la cadera',h:'dom 23:05'},{w:'g',x:'Elige el horario que mejor te venga y te digo las horas exactas 🙂',h:'dom 23:05'},{w:'p',x:'lun, 18:45 Laura',h:'dom 23:06'},{w:'g',x:'Hecho 👍 Así te quedan los próximos 14 días:\n\n✅ Nueva\nLunes · 18:45 con Laura\n\nAhí te esperamos.',h:'dom 23:06'},{w:'p',x:'Gracias',h:'dom 23:06'}],chat:'Ana P.',
-  ag:AGR,agk:[[4,AGA]],es:EF},
- {id:'manana',at:'Lunes',lab:'La lista',dur:40,
-  pain:'Al abrir, todos los WhatsApp del fin de semana, uno detrás de otro, con la sala de espera llenándose.',
-  t:'Al volver, una lista',
-  p:'Lo que hay que pasar a vuestro programa de agenda, ya ordenado, y a quién hay que llamar. Nada más.',
-  tareas:1,wa:[],ag:AGA,es:EF}
-];
+// ESCENA:inicio · GENERADO por construir.py desde fuentes/escena.json. No se edita aquí: se edita el JSON.
+const ESCENA={"agendas":{"AGB":{"9:30":["Luis G.","sin confirmar"],"10:30":["Carmen V.","sin confirmar"],"11:00":["Marta R.","sin confirmar"],"18:45":["Libre","sin nadie",""]},"AGC":{"9:30":["Luis G.","sin confirmar"],"10:30":["Carmen V.","confirmada","ok"],"11:00":["Marta R.","sin confirmar"],"18:45":["Libre","sin nadie",""]},"AGH":{"9:30":["Luis G.","sin confirmar"],"10:30":["Carmen V.","confirmada","ok"],"11:00":["Hueco · 30 min","libre","hole"],"18:45":["Libre","sin nadie",""]},"AGR":{"9:30":["Luis G.","sin confirmar"],"10:30":["Carmen V.","confirmada","ok"],"11:00":["Rosa M.","de la lista","new"],"18:45":["Libre","sin nadie",""]},"AGA":{"9:30":["Luis G.","sin confirmar"],"10:30":["Carmen V.","confirmada","ok"],"11:00":["Rosa M.","de la lista","new"],"18:45":["Ana P.","nueva","new"]}},"esperas":{"E0":[["Rosa M.","mañanas · 30 min · apuntada el martes","Esperando","esperando",""],["Pablo S.","sólo tardes · 45 min","Esperando","esperando",""],["Marta R.","","","","oculto"]],"EM":[["Rosa M.","mañanas · 30 min · apuntada el martes","Esperando","esperando",""],["Pablo S.","sólo tardes · 45 min","Esperando","esperando",""],["Marta R.","cualquier hora · soltó la suya","Esperando","esperando","nuevo"]],"EH":[["Rosa M.","le encaja: lun 11:00 · Laura","En cola","en_cola","le"],["Pablo S.","sólo tardes · no le encaja","Esperando","esperando","no"],["Marta R.","es la que soltó","Esperando","esperando","no"]],"EO":[["Rosa M.","se le ofreció lun 11:00 · Laura","Ofrecido","ofrecido","le"],["Pablo S.","sólo tardes · no le encaja","Esperando","esperando","no"],["Marta R.","es la que soltó","Esperando","esperando","no"]],"EF":[["Rosa M.","cogió lun 11:00 · sale sola de la lista","Citado ✓","citado","fuera"],["Pablo S.","sólo tardes · 45 min","Esperando","esperando",""],["Marta R.","cualquier hora · soltó la suya","Esperando","esperando",""]]},"tareas":[["Quitar","Marta R.","lun 11:00","la soltó; sigue en la lista de espera"],["Meter","Rosa M.","lun 11:00","cogió el hueco de Marta"],["Meter","Ana P.","lun 18:45","tirón en la espalda; eligió esa hora"],["Llamar","Número nuevo","","quiere anular y no dice cuál"],["Avisar","Luis G.","lun 9:30","no contestó al recordatorio"]],"momentos":[{"id":"llaves","at":"Viernes","lab":"Os vais a casa","dur":40,"pain":"Al cerrar, el WhatsApp de la clínica se queda solo. O alguien lo mira desde casa, o los mensajes esperan al día siguiente.","t":"Cerráis, y alguien sigue al otro lado","p":"Empieza a la hora a la que se va vuestro mostrador ese día, no a una fija. Lee vuestra agenda de los catorce días siguientes y no escribe nunca en ella.","wa":[],"ag":"AGB","es":"E0"},{"id":"rec","at":"Sáb 19:00","lab":"Nadie se olvida","dur":60,"row":"10:30","pain":"Los recordatorios se mandan a mano, uno a uno, o con una aplicación que muchos pacientes no se bajan.","t":"Nadie se olvida de venir","p":"Cada paciente recibe por WhatsApp su día, su hora y su fisio, sacados de vuestra agenda. Confirma con un botón, y si contesta con sus palabras, se le entiende.","wa":[{"w":"g","x":"Pasado mañana tienes cita, Carmen 👋 Te la recordamos: lunes a las 10:30 con Laura.","bt":["Confirmo","No puedo ir"],"h":"sáb 19:00"},{"w":"p","x":"Confirmo","h":"sáb 19:12"}],"chat":"Carmen V.","ag":"AGB","agk":[[2,"AGC"]],"es":"E0"},{"id":"canc","at":"Dom 21:47","lab":"«No puedo ir»","dur":50,"row":"11:00","pain":"«Anúlame la cita» llega con la clínica cerrada. Se lee tarde o se olvida, y el fisio espera a alguien que no viene.","t":"El fisio no espera a quien no va a venir","p":"La anulación se resuelve esa misma noche: le busca otra hora con su fisio, y si no hay, le pregunta si la guarda o la suelta.","wa":[{"w":"p","x":"buenas tardes el lunes no puedo ir a la cita de las 11 q me ha salido una cosa del medico","h":"dom 21:47"},{"w":"g","x":"Vaya 😕\n📅 Lunes · 11:00 con Laura\n\n¿Qué hago con ella?","bt":["Cámbiamela","Anúlala","Déjala como está"],"h":"dom 21:47"},{"w":"p","x":"Cámbiamela","h":"dom 21:48"},{"w":"g","x":"Con Laura ya no me queda nada estos días 😕 Te dejo en la lista y te aviso en cuanto se caiga algo.\n\nSi la sueltas se la puedo dar a otro, pero te quedas sin ella.\n¿Te la guardo o la sueltas?","bt":["Guárdamela","La suelto"],"h":"dom 21:48"},{"w":"p","x":"La suelto","h":"dom 21:49"},{"w":"g","x":"Hecho 👍 La tuya se la ofrezco a quien la esté esperando. Tú quedas en la lista de espera.","h":"dom 21:49"}],"chat":"Marta R.","ag":"AGC","agk":[[5,"AGH"]],"es":"E0","esk":[[6,"EM"]]},{"id":"hueco","at":"Dom 22:04","lab":"El hueco","dur":50,"h":true,"row":"11:00","viaje":true,"pain":"Cuando alguien anula de noche, por la mañana ya es tarde para llamar a la lista de espera. La hora se queda vacía.","t":"La hora que se cae se ofrece esa misma noche","p":"A quien la estaba esperando y le encaja: su fisio, su horario, una sesión que quepa. De uno en uno, y es del primero que dice que sí.","wa":[{"w":"g","hl":"lunes a las 11:00 · 30 min","x":"Hola Rosa 👋 Se ha quedado un hueco con Laura: lunes a las 11:00 · 30 min\n¿Te viene bien? Si no puedes, dímelo sin problema: sigues en la lista y en el mismo sitio.","bt":["Lo cojo","No puedo"],"h":"dom 22:04"},{"w":"p","x":"Lo cojo","h":"dom 22:11"},{"w":"g","x":"¡Genial, Rosa! 👍\n✅ Nueva: lunes · 11:00 con Laura","h":"dom 22:11"}],"chat":"Rosa M. · lista de espera","ag":"AGH","agk":[[2,"AGR"]],"es":"EH","esk":[[1,"EO"],[2,"EF"]]},{"id":"dolor","at":"Dom 23:05","lab":"Con dolor","dur":45,"row":"18:45","pain":"«¿Me das hora?» con la espalda bloqueada, de noche. Nadie contesta hasta el día siguiente, y busca otra clínica.","t":"Con dolor, la respuesta de una clínica seria","p":"En un minuto ve las horas libres de verdad y reserva la que elige. Sin consejos médicos: lo trata como lo que es, una cita.","wa":[{"w":"p","x":"Me puedes dar una cita, es que me ha dado un tirón en la espalda y me duele hasta la cadera","h":"dom 23:05"},{"w":"g","x":"Elige el horario que mejor te venga y te digo las horas exactas 🙂","h":"dom 23:05"},{"w":"p","x":"lun, 18:45 Laura","h":"dom 23:06"},{"w":"g","x":"Hecho 👍 Así te quedan los próximos 14 días:\n\n✅ Nueva\nLunes · 18:45 con Laura\n\nAhí te esperamos.","h":"dom 23:06"},{"w":"p","x":"Gracias","h":"dom 23:06"}],"chat":"Ana P.","ag":"AGR","agk":[[4,"AGA"]],"es":"EF"},{"id":"manana","at":"Lunes","lab":"Al volver","dur":40,"pain":"Al abrir, todos los WhatsApp del fin de semana, uno detrás de otro, con la sala de espera llenándose.","t":"Llegáis y ya sabéis qué hacer","p":"Lo que hay que pasar a vuestra agenda, ya ordenado, y a quién llamar. El control sigue siendo vuestro: nada entra en la agenda sin que lo veáis.","tareas":true,"wa":[],"ag":"AGA","es":"EF"}]};
+const TAREAS=ESCENA.tareas,_A=ESCENA.agendas,_E=ESCENA.esperas;
+const M=ESCENA.momentos.map(m=>Object.assign({},m,{ag:_A[m.ag],es:_E[m.es],agk:m.agk&&m.agk.map(([n,k])=>[n,_A[k]]),esk:m.esk&&m.esk.map(([n,k])=>[n,_E[k]])}));
+// ESCENA:fin
 const cnt=m=>m.tareas?TAREAS.length:m.wa.length;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const bar=document.getElementById('bar'),note=document.getElementById('note'),wa=document.getElementById('wa'),ag=document.getElementById('ag');
@@ -492,11 +449,11 @@ const segs=[...bar.children];
 const HORAS=Object.keys(M[0].ag);
 const NOMBRES=M[0].es.map(e=>e[0]);
 ag.innerHTML=`<h4>Agenda del lunes de <b>Laura</b>, fisio</h4><div class="cab"><span>Hora</span><span>Paciente</span><span>Estado</span></div><ol id="agl">${HORAS.map(h=>`<li data-h="${esc(h)}"><span class="t">${esc(h)}</span><span class="n"></span><span class="s"></span></li>`).join('')}</ol>`
- +`<h4 class="h4es">Lista de espera de <b>Laura</b></h4><p class="sub">Pacientes que quieren entrar antes, en orden</p><ol id="esl">${NOMBRES.map(n=>`<li data-n="${esc(n)}"><span class="n">${esc(n)}</span><span class="s"></span></li>`).join('')}</ol>`;
+ +`<h4 class="h4es">Lista de espera de <b>Laura</b></h4><p class="sub">Pacientes que quieren entrar antes. El orden lo ponéis vosotros; el guardia sólo se salta a quien no le encaje.</p><div class="cab cabes"><span>Nº</span><span>Paciente</span><span>Estado</span></div><ol id="esl">${NOMBRES.map((n,j)=>`<li data-n="${esc(n)}"><span class="o">${j+1}</span><span class="n">${esc(n)}</span><span class="pill"></span><span class="s"></span></li>`).join('')}</ol>`;
 const agLi=Object.fromEntries([...ag.querySelectorAll('#agl li')].map(li=>[li.dataset.h,li]));
 const esLi=Object.fromEntries([...ag.querySelectorAll('#esl li')].map(li=>[li.dataset.n,li]));
 const viaje=document.createElement('div');
-viaje.className='viaje';viaje.setAttribute('aria-hidden','true');viaje.textContent='lun 11:00 · 30 min';
+viaje.className='viaje';viaje.setAttribute('aria-hidden','true');viaje.textContent=(M.find(m=>m.viaje)||{wa:[{}]}).wa[0].hl||'';
 pair.appendChild(viaje);
 
 let firstPaint=true;
@@ -507,18 +464,26 @@ const setRow=(li,name,st,cls,extra)=>{
  n.textContent=name;s.textContent=st;li.className=[cls||'',extra||''].join(' ').trim();
  if(changed){flash(n);flash(s)}
 };
+const setEs=(li,[name,st,pl,pc,rc])=>{
+ const s=li.querySelector('.s'),p=li.querySelector('.pill');
+ const changed=s.textContent!==st||p.textContent!==pl;
+ s.textContent=st;p.textContent=pl;p.className='pill '+(pc||'');li.className=rc||'';
+ if(changed){flash(s);flash(p)}
+};
 const pick=(base,steps,k)=>{let v=base;(steps||[]).forEach(([t,s])=>{if(k>=t)v=s});return v};
+/* cómo quedó la lista al acabar el momento anterior (lo que se ve al empezar a viajar el hueco) */
+const esFinal=i=>i<0?M[0].es:pick(M[i].es,M[i].esk,cnt(M[i]));
 
 let cur=-1,curK=-1,curE='';
 const show=(i,k,lp)=>{
  const m=M[i];if(k===undefined)k=cnt(m);if(lp===undefined)lp=1;
- /* during the hueco's travel, Rosa is chosen halfway */
+ /* mientras viaja el hueco: la lista como quedó, y desde la mitad del viaje, a quién le encaja */
  const travelling=m.viaje&&k===0&&lp<.3;
- const es=travelling&&lp>=.15?EO:pick(m.es,m.esk,k);
- const eKey=i+'|'+k+'|'+(es===EO?'o':'');
+ const es=travelling&&lp<.15?esFinal(i-1):pick(m.es,m.esk,k);
+ const eKey=i+'|'+k+'|'+(travelling&&lp<.15?'antes':'');
  const agS=pick(m.ag,m.agk,k);
  HORAS.forEach(h=>{const [n,s,c]=agS[h];setRow(agLi[h],n,s,c,h===m.row&&(k>0||m.viaje)?'toca':'')});
- if(eKey!==curE){curE=eKey;es.forEach(([n,s,c])=>setRow(esLi[n],n,s,c))}
+ if(eKey!==curE){curE=eKey;es.forEach(e=>setEs(esLi[e[0]],e))}
  if(i===cur&&k===curK){firstPaint=false;return}
  const newBeat=i!==cur,grew=!newBeat&&k>curK;cur=i;curK=k;
  segs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
