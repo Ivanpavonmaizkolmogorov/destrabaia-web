@@ -15,6 +15,7 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:78%;font-weight:800;letter-spacing:-.02em;line-height:1;margin:0;text-wrap:balance}
 p{margin:0}
+[hidden]{display:none!important}
 /* running text justified, with Spanish hyphenation so no gaps open; not inside the interface fragments */
 p:not([data-ui] p):not(.note p):not(.intro):not(.intro p):not(.side):not(.side p):not(.yo){text-align:justify;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
 a{color:inherit}
@@ -232,6 +233,11 @@ label{display:grid;gap:6px;font-weight:500;font-size:17px}
 label.full{grid-column:1/-1}
 input,select{font:16px Archivo,sans-serif;min-height:48px;padding:10px 12px;border:2px solid #b7c4bf;background:var(--bg);color:var(--ink);width:100%}
 input:focus,select:focus{border-color:var(--act)}
+.envio{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.recibido{display:grid;gap:6px;align-content:start;outline:none;padding:18px 20px;background:var(--paper2);font-size:clamp(18px,1.4vw,21px)}
+.recibido span:empty{display:none}
+#f2>.full{grid-column:1/-1}
+#f2{align-self:start;align-content:start}
 .prob{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .prob legend{font-weight:600;margin-bottom:10px;padding:0}
 .prob .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer}
@@ -315,7 +321,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 
 <main id="arriba">
 <section class="hero">
- <h1><span class="l"><span>Os vais a casa.</span></span><span class="l"><span>La clínica sigue atendiendo.</span></span></h1>
+ <h1><span class="l"><span>Os vais a casa.</span></span><span class="l"><span>La clínica sigue contestando.</span></span></h1>
  <p class="lead">El Guardia es un segundo WhatsApp de vuestra clínica de fisioterapia, a vuestro nombre. Cuando cierra el mostrador, vuestro WhatsApp manda allí a los pacientes, y el guardia les contesta como lo haría vuestra recepción: con la cita, el fisio y la hora de cada uno. Nadie espera al lunes para saber si tiene hora, y al volver sabéis exactamente qué hay que hacer.</p>
  <div class="act">
   <a class="btn" href="#demo">Ver una demo de 20 minutos</a>
@@ -424,10 +430,6 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <form id="f" novalidate>
   <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
   <label>Teléfono (WhatsApp)<input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
-  <label>Clínica<input id="f-negocio" name="negocio" autocomplete="organization"></label>
-  <label>¿Qué programa de agenda usáis?<select id="f-prog" name="programa"><option value="">Elige (opcional)</option><option value="organizate">Organízate</option><option value="Clinic Cloud">Clinic Cloud</option><option value="Fisiosalus">Fisiosalus</option><option value="Doctoralia Pro">Doctoralia Pro</option><option value="Nubimed">Nubimed</option><option value="TuFisio">TuFisio</option><option value="Tactivo">Tactivo</option><option value="FisioGest">FisioGest</option><option value="Proclinica">Proclinica</option><option value="otro">Otro programa</option><option value="papel">Papel o Excel</option><option value="nose">No lo sé</option></select></label>
-  <label>¿Cuántos fisios sois?<select id="f-fisios" name="fisios"><option value="">Elige (opcional)</option><option value="1">1</option><option value="2-3">2 a 3</option><option value="4-6">4 a 6</option><option value="7+">7 o más</option></select></label>
-  <label class="full" id="f-cual-l" hidden>¿Cuál?<input id="f-cual" name="programa_cual" placeholder="Nombre del programa"></label>
   <fieldset class="full prob"><legend>¿Qué os pesa hoy cuando cerráis? Marca lo que sea</legend>
    <label class="chip"><input type="checkbox" name="problema" value="mensajes sin contestar hasta el día siguiente">Mensajes sin contestar hasta el día siguiente</label>
    <label class="chip"><input type="checkbox" name="problema" value="recordatorios a mano">Recordatorios de cita a mano</label>
@@ -438,7 +440,16 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
   </fieldset>
   <input class="trampa" id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="ck full"><input id="f-ok" type="checkbox" name="consentimiento" required>Acepto que Destraba IA guarde estos datos para contactarme sobre esta demo. Nada más, y se borran si lo pido.</label>
-  <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn" type="submit">Quiero la demo</button><span class="estado" id="f-estado" role="status"></span></div>
+  <div class="full envio"><button class="btn" type="submit">Quiero la demo</button><span class="estado" id="f-estado" role="status"></span></div>
+ </form>
+ <form id="f2" novalidate hidden>
+  <div class="full recibido" id="f2-msg" tabindex="-1"><b>Recibido. Te escribo por WhatsApp hoy o mañana.</b><span id="f2-foco"></span></div>
+  <p class="full">Dos datos más, si quieres, para llevar la demo preparada:</p>
+  <label>Clínica<input id="f-negocio" name="negocio" autocomplete="organization"></label>
+  <label>¿Cuántos fisios sois?<select id="f-fisios" name="fisios"><option value="">Elige</option><option value="1">1</option><option value="2-3">2 a 3</option><option value="4-6">4 a 6</option><option value="7+">7 o más</option></select></label>
+  <label class="full">¿Qué programa de agenda usáis?<select id="f-prog" name="programa"><option value="">Elige</option><option value="organizate">Organízate</option><option value="Clinic Cloud">Clinic Cloud</option><option value="Fisiosalus">Fisiosalus</option><option value="Doctoralia Pro">Doctoralia Pro</option><option value="Nubimed">Nubimed</option><option value="TuFisio">TuFisio</option><option value="Tactivo">Tactivo</option><option value="FisioGest">FisioGest</option><option value="Proclinica">Proclinica</option><option value="otro">Otro programa</option><option value="papel">Papel o Excel</option><option value="nose">No lo sé</option></select></label>
+  <label class="full" id="f-cual-l" hidden>¿Cuál?<input id="f-cual" name="programa_cual" placeholder="Nombre del programa"></label>
+  <div class="full envio"><button class="btn" type="submit">Enviar</button><span class="estado" id="f2-estado" role="status"></span></div>
  </form>
 </section>
 </main>
@@ -587,21 +598,34 @@ const utm=()=>{try{const u=JSON.parse(sessionStorage.getItem('guardia_utm')||'{}
 const ENDPOINT=window.GUARDIA_ENDPOINT||null;
 // los que el CRM ya conoce; el resto viaja como «otro programa (nombre)»
 const PROG_CRM=['organizate','otro','papel','nose'];
-const f=document.getElementById('f'),st=document.getElementById('f-estado');
+const f=document.getElementById('f'),st=document.getElementById('f-estado'),f2=document.getElementById('f2'),st2=document.getElementById('f2-estado');
+const v=id=>document.getElementById(id).value.trim();
+let ficha=null;   // {id, clave}: el segundo paso se suma a la misma ficha del CRM
 document.getElementById('f-prog').addEventListener('change',e=>{document.getElementById('f-cual-l').hidden=e.target.value!=='otro'});
+const enviar=async(url,datos)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'No se ha podido enviar');return j};
+const pasoDos=marcado=>{
+ const foco=marcado.length?'En la demo empezamos por lo que has marcado: '+marcado.join(', ')+'.':'';
+ document.getElementById('f2-foco').textContent=foco;
+ f.hidden=true;f2.hidden=false;document.getElementById('f2-msg').focus();
+};
 f.addEventListener('submit',async e=>{
  e.preventDefault();
- const v=id=>document.getElementById(id).value.trim();
  if(!v('f-nombre')||!v('f-tel')){st.className='estado err';st.textContent='Falta tu nombre o tu teléfono.';return}
  if(!document.getElementById('f-ok').checked){st.className='estado err';st.textContent='Marca la casilla de los datos para poder escribirte.';return}
- const datos={nombre:v('f-nombre'),telefono:v('f-tel'),negocio:v('f-negocio'),fuente:(utm()||'Página del Guardia').slice(0,120),programa:PROG_CRM.includes(v('f-prog'))?v('f-prog'):(v('f-prog')?'otro':''),programa_cual:v('f-prog')==='otro'?v('f-cual').slice(0,80):(PROG_CRM.includes(v('f-prog'))?'':v('f-prog')),dolor:[...f.querySelectorAll('input[name=problema]:checked')].map(x=>x.value).concat(v('f-otra')?[v('f-otra')]:[]).join('; ').slice(0,500),fisios:v('f-fisios'),consentimiento:'si',web:v('f-web')};
- if(!ENDPOINT){st.className='estado ok';st.textContent='Vista previa: en la web real esto te llegaría al momento por Telegram.';return}
- try{
-  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(datos)});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(j.error||'No se ha podido enviar');
-  f.reset();st.className='estado ok';st.textContent='¡Recibido! Te escribo por WhatsApp hoy o mañana.';
- }catch(err){st.className='estado err';st.textContent=err.message+'. Escríbeme a ivan@destrabaia.com.'}
+ const marcado=[...f.querySelectorAll('input[name=problema]:checked')].map(x=>x.value);
+ const datos={nombre:v('f-nombre'),telefono:v('f-tel'),fuente:(utm()||'Página del Guardia').slice(0,120),dolor:marcado.concat(v('f-otra')?[v('f-otra')]:[]).join('; ').slice(0,500),consentimiento:'si',web:v('f-web')};
+ if(!ENDPOINT){pasoDos(marcado);return}
+ try{const j=await enviar(ENDPOINT,datos);ficha=j.id&&j.clave?{id:j.id,clave:j.clave}:null;pasoDos(marcado)}
+ catch(err){st.className='estado err';st.textContent=err.message+'. Escríbeme a ivan@destrabaia.com.'}
+});
+f2.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const p=v('f-prog'),conocido=PROG_CRM.includes(p);
+ const datos={negocio:v('f-negocio'),fisios:v('f-fisios'),programa:conocido?p:(p?'otro':''),programa_cual:p==='otro'?v('f-cual').slice(0,80):(conocido?'':p)};
+ const listo=()=>{f2.querySelectorAll('label,p.full,.envio').forEach(x=>x.hidden=true);st2.textContent='';document.getElementById('f2-foco').textContent+=(document.getElementById('f2-foco').textContent?' ':'')+'Gracias: con esto llevo la demo preparada.'};
+ if(!ENDPOINT||!ficha){listo();return}
+ try{await enviar(ENDPOINT.replace(/\/?$/,'/completa'),{...datos,...ficha});ficha=null;listo()}
+ catch(err){st2.className='estado err';st2.textContent='No se ha podido guardar, pero tu petición ya me ha llegado.'}
 });
 }
 
