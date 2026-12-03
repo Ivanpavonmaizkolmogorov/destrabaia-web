@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Destraba IA"><title>Destraba IA</title><rect width="512" height="512" rx="112" fill="#10302b"/><g transform="translate(86.0,158.85714285714286) scale(3.0357142857142856)">
+ <mask id="k" maskUnits="userSpaceOnUse" x="-10" y="-10" width="132" height="84">
+  <rect x="-10" y="-10" width="132" height="84" fill="#fff"/>
+  <path d="M0,19 H8 C34,19 42,56 70,56 H112" fill="none" stroke="#000" stroke-width="20"/>
+ </mask>
+ <path d="M0,45 H8 C34,45 42,8 70,8 H112" fill="none" stroke="#ffffff" stroke-width="13" mask="url(#k)"/>
+ <path d="M0,19 H8 C34,19 42,56 70,56 H112" fill="none" stroke="#ffffff" stroke-width="13"/>
+</g></svg>

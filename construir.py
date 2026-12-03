@@ -27,6 +27,9 @@ CABECERA = """<!doctype html>
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://{dominio}{ruta}">
+<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon-180.png">
 <style>body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>
 """
 
@@ -72,7 +75,7 @@ def main():
     # Portada: de momento lleva al Guardia; más adelante será el escaparate de Destraba IA.
     (RAIZ / 'index.html').write_text("""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Destraba IA · Iván Pavón</title><meta http-equiv="refresh" content="0; url=/guardia/">
+<title>Destraba IA · Iván Pavón</title><link rel="icon" href="/marca/favicon.svg" type="image/svg+xml"><meta http-equiv="refresh" content="0; url=/guardia/">
 <link rel="canonical" href="https://%s/guardia/"></head>
 <body style="font-family:system-ui,sans-serif;padding:2rem"><a href="/guardia/">El Guardia · Destraba IA</a></body></html>
 """ % DOMINIO, encoding='utf-8', newline='\n')

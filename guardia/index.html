@@ -8,6 +8,9 @@
 <meta property="og:description" content="Cuando cerráis, el WhatsApp de vuestra clínica sigue atendiendo: recordatorios, cancelaciones y lista de espera.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.destrabaia.com/guardia/">
+<link rel="icon" href="/marca/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/marca/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/marca/apple-touch-icon-180.png">
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>El Guardia · Destraba IA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,10 +20,10 @@
 /* VOICE occasion: a landing for clinic owners, calm and sure, no pleading
    IDEA the night shift report (parte de guardia) the clinic finds at 08:30, printed two-colour like a report
    PICTURE a closed weekend as one bar you scrub: each pain from the visit, then the real demo messages that fix it, with the WhatsApp and the agenda moving in step
-   COLOUR clinic calm: deep green night #10302b, white, ink #1b2421, sea green #1a7d6a for actions, peach #f2a477 only for the hueco
+   COLOUR clinic calm: deep green night #10302b, white, ink #1b2421, sea green #1a7d6a for actions, ocre (marca Destraba, proyectos/destraba-marca) for the hueco
    TYPE Archivo condensed 800 for display, Archivo 400/500 for text
    LAYOUT axis at 42%: titles hang from it, notes to its left; full-bleed blue night band, white morning list, split price */
-:root{color-scheme:light;--bg:#fff;--ink:#1b2421;--soft:#4f5a56;--paper2:#eef3f1;--night:#10302b;--night2:#1b4840;--on:#fff;--on2:#b9d6cf;--hueco:#f2a477;--ok:#0f6b4a;--act:#1a7d6a;--act2:#13614f;--ax:42%;--m:max(5vw,16px,calc((100vw - 1360px) / 2))}
+:root{color-scheme:light;--bg:#fff;--ink:#1b2421;--soft:#4f5a56;--paper2:#eef3f1;--night:#10302b;--night2:#1b4840;--on:#fff;--on2:#b9d6cf;--hueco:#d4b06a;--ocre:#b08b45;--ocre-t:#7d5f24;--ok:#0f6b4a;--act:#1a7d6a;--act2:#13614f;--ax:42%;--m:max(5vw,16px,calc((100vw - 1360px) / 2))}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
@@ -28,14 +31,14 @@ h1,h2,h3{font-stretch:78%;font-weight:800;letter-spacing:-.02em;line-height:1;ma
 p{margin:0}
 a{color:inherit}
 .wrap{padding-inline:var(--m)}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--act);color:var(--on);font:500 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
-.btn:hover{background:var(--act2)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--night);color:var(--on);font:500 17px Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{background:var(--night2)}
 .btn:active{transform:translateY(1px)}
-.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hueco);outline-offset:2px}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
 /* top */
 .top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px var(--m)}
-.mark{font-weight:800;font-stretch:78%;font-size:22px;text-decoration:none;letter-spacing:-.01em}
-.mark span{font-weight:400;color:var(--soft)}
+.mark{display:inline-flex;text-decoration:none}
+.mark img{height:30px;width:auto;display:block}
 .nav{display:flex;gap:22px;flex-wrap:wrap;margin-left:auto}
 .nav a{text-decoration:none;font-size:16px}
 .nav a:hover{text-decoration:underline}
@@ -115,11 +118,11 @@ a{color:inherit}
 #esl li.le .s{color:var(--ok);font-weight:600}
 #esl li.no{opacity:.45}
 #esl li.nuevo{background:#eef8f2}
-#esl li.le{background:#fdf3ec}
+#esl li.le{background:#f6efdf}
 #esl li.fuera{background:#eef8f2}
 .pill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;white-space:nowrap;background:var(--paper2);color:var(--soft);transition:background-color .45s,color .45s,box-shadow .45s}
-.pill.en_cola{background:transparent;color:#8c6214;box-shadow:inset 0 0 0 1.5px #c9922e}
-.pill.ofrecido{background:#c9922e;color:var(--ink)}
+.pill.en_cola{background:transparent;color:var(--ocre-t);box-shadow:inset 0 0 0 1.5px var(--ocre)}
+.pill.ofrecido{background:var(--hueco);color:var(--ink)}
 .pill.citado{background:var(--ok);color:#fff}
 .ag .cabes{grid-template-columns:1.4em minmax(0,1fr) auto;padding:0 6px 4px}
 #esl li.oculto{visibility:hidden}
@@ -220,7 +223,7 @@ a{color:inherit}
 .price{display:grid;grid-template-columns:calc(var(--m) + (100vw - 2 * var(--m)) * 7 / 12) minmax(0,1fr)}
 .pf{padding:clamp(40px,5vw,72px) clamp(24px,4vw,72px);display:flex;flex-direction:column;gap:18px;min-height:min(80svh,720px)}
 .pf.a{background:var(--night);color:var(--on);padding-left:var(--m)}
-.pf.b{background:var(--hueco);color:var(--ink);padding-right:var(--m)}
+.pf.b{background:var(--paper2);color:var(--ink);padding-right:var(--m)}
 .pf h2{font-size:clamp(36px,4.6vw,68px)}
 .pf .for{font-size:clamp(18px,1.4vw,21px);max-width:34ch}
 .pf .inc{max-width:46ch}
@@ -307,7 +310,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 </head>
 <body>
 <header class="top">
- <a class="mark" href="#arriba">El Guardia <span>· Destraba IA</span></a>
+ <a class="mark" href="#arriba"><img src="/marca/el-guardia.svg" alt="El Guardia · Destraba IA" width="676" height="71"></a>
  <nav class="nav" aria-label="Secciones">
   <a href="#noche">El fin de semana</a><a href="#para">Para quién</a><a href="#lista">Al volver</a><a href="#limites">Lo que no hace</a><a href="#precio">Cómo se contrata</a>
  </nav>
