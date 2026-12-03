@@ -252,6 +252,15 @@ input:focus,select:focus{border-color:var(--act)}
 .recibido span:empty{display:none}
 #f2>.full{grid-column:1/-1}
 #f2{align-self:start;align-content:start}
+.cita{border:0;margin:0;padding:0;display:grid;gap:10px}
+.cita legend{font-weight:600;margin-bottom:4px;padding:0}
+.cita .dia{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cita .dia b{width:4.2em;font-size:17px}
+.cita .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer;font-variant-numeric:tabular-nums}
+.cita .chip input{position:absolute;opacity:0;pointer-events:none}
+.cita .chip:has(input:checked){background:var(--night);color:#fff}
+.cita .chip:has(input:focus-visible){outline:2px solid var(--night);outline-offset:2px}
+.cita .otro-dia{justify-self:start}
 .prob{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .prob legend{font-weight:600;margin-bottom:10px;padding:0}
 .prob .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer}
@@ -440,7 +449,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <section class="demo" id="demo" aria-labelledby="t-demo">
  <div class="side">
   <h2 id="t-demo">Pide la demo</h2>
-  <p>Veinte minutos. Os escribo por WhatsApp para quedar el día, vemos vuestra agenda real y os digo con franqueza si os encaja. Si no os encaja, os lo digo ahí mismo.</p>
+  <p>Veinte minutos. Elegís la hora aquí mismo, empezamos por lo que os pesa y os digo con franqueza si os encaja. Si no os encaja, os lo digo ahí mismo.</p>
   <p class="yo"><b>Iván Pavón</b> · monta el guardia y lo lleva. Cabra (Córdoba).</p>
  </div>
  <form id="f" novalidate>
@@ -460,12 +469,15 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  </form>
  <form id="f2" novalidate hidden>
   <div class="full recibido" id="f2-msg" tabindex="-1"><b>Recibido. Te escribo por WhatsApp hoy o mañana.</b><span id="f2-foco"></span></div>
-  <p class="full">Dos datos más, si quieres, para llevar la demo preparada:</p>
+  <fieldset class="full cita" id="f2-cita" hidden><legend>Elige hora para la demo (20 minutos)</legend><div id="f2-dias"></div>
+   <label class="chip otro-dia"><input type="radio" name="cita" value="">Ninguna me va: escríbeme y lo cuadramos</label>
+  </fieldset>
+  <p class="full">Y dos datos más, si quieres, para llevarla preparada:</p>
   <label>Clínica<input id="f-negocio" name="negocio" autocomplete="organization"></label>
   <label>¿Cuántos fisios sois?<select id="f-fisios" name="fisios"><option value="">Elige</option><option value="1">1</option><option value="2-3">2 a 3</option><option value="4-6">4 a 6</option><option value="7+">7 o más</option></select></label>
   <label class="full">¿Qué programa de agenda usáis?<select id="f-prog" name="programa"><option value="">Elige</option><option value="organizate">Organízate</option><option value="Clinic Cloud">Clinic Cloud</option><option value="Fisiosalus">Fisiosalus</option><option value="Doctoralia Pro">Doctoralia Pro</option><option value="Nubimed">Nubimed</option><option value="TuFisio">TuFisio</option><option value="Tactivo">Tactivo</option><option value="FisioGest">FisioGest</option><option value="Proclinica">Proclinica</option><option value="otro">Otro programa</option><option value="papel">Papel o Excel</option><option value="nose">No lo sé</option></select></label>
   <label class="full" id="f-cual-l" hidden>¿Cuál?<input id="f-cual" name="programa_cual" placeholder="Nombre del programa"></label>
-  <div class="full envio"><button class="btn" type="submit">Enviar</button><span class="estado" id="f2-estado" role="status"></span></div>
+  <div class="full envio"><button class="btn" type="submit" id="f2-boton">Enviar</button><span class="estado" id="f2-estado" role="status"></span></div>
  </form>
 </section>
 </main>
@@ -624,6 +636,16 @@ const pasoDos=marcado=>{
  const foco=marcado.length?'En la demo empezamos por lo que has marcado: '+marcado.join(', ')+'.':'';
  document.getElementById('f2-foco').textContent=foco;
  f.hidden=true;f2.hidden=false;document.getElementById('f2-msg').focus();
+ cargarHuecos();
+};
+// Las horas libres para la demo salen del servidor (el horario de Iván menos lo reservado). Sin respuesta, no se ofrece.
+const cargarHuecos=async()=>{
+ if(!ENDPOINT)return;
+ try{const j=await (await fetch(ENDPOINT.replace(/\/?$/,'/huecos'))).json();const h=(j.huecos||[]).slice(0,6);if(!h.length)return;
+  document.getElementById('f2-dias').innerHTML=h.map(d=>`<div class="dia"><b>${esc(d.nombre)}</b>${d.horas.map(t=>`<label class="chip"><input type="radio" name="cita" value="${esc(d.dia+' '+t)}">${esc(t)}</label>`).join('')}</div>`).join('');
+  document.getElementById('f2-cita').hidden=false;document.getElementById('f2-boton').textContent='Reservar';
+  document.getElementById('f2-msg').querySelector('b').textContent='Recibido. Elige hora para la demo, o te escribo por WhatsApp hoy o mañana.';
+ }catch(e){}
 };
 f.addEventListener('submit',async e=>{
  e.preventDefault();
@@ -639,11 +661,12 @@ f.addEventListener('submit',async e=>{
 f2.addEventListener('submit',async e=>{
  e.preventDefault();
  const p=v('f-prog'),conocido=PROG_CRM.includes(p);
- const datos={negocio:v('f-negocio'),fisios:v('f-fisios'),programa:conocido?p:(p?'otro':''),programa_cual:p==='otro'?v('f-cual').slice(0,80):(conocido?'':p)};
- const listo=()=>{f2.querySelectorAll('label,p.full,.envio').forEach(x=>x.hidden=true);st2.textContent='';document.getElementById('f2-foco').textContent+=(document.getElementById('f2-foco').textContent?' ':'')+'Gracias: con esto llevo la demo preparada.'};
+ const cita=(f2.querySelector('input[name=cita]:checked')||{}).value||'';
+ const datos={cita,negocio:v('f-negocio'),fisios:v('f-fisios'),programa:conocido?p:(p?'otro':''),programa_cual:p==='otro'?v('f-cual').slice(0,80):(conocido?'':p)};
+ const listo=(r)=>{f2.querySelectorAll('label,p.full,.envio,fieldset').forEach(x=>x.hidden=true);st2.textContent='';const b=document.getElementById('f2-msg').querySelector('b');b.textContent=r&&r.cita?'Demo reservada: '+r.cita+'. Te escribo por WhatsApp para confirmarla.':'Recibido. Te escribo por WhatsApp hoy o mañana.';document.getElementById('f2-foco').textContent+=(document.getElementById('f2-foco').textContent?' ':'')+'Gracias: con esto llevo la demo preparada.'};
  if(!ENDPOINT||!ficha){listo();return}
- try{await enviar(ENDPOINT.replace(/\/?$/,'/completa'),{...datos,...ficha});ficha=null;listo()}
- catch(err){st2.className='estado err';st2.textContent='No se ha podido guardar, pero tu petición ya me ha llegado.'}
+ try{const r=await enviar(ENDPOINT.replace(/\/?$/,'/completa'),{...datos,...ficha});ficha=null;listo(r)}
+ catch(err){st2.className='estado err';st2.textContent=/ocupar/.test(err.message)?err.message:'No se ha podido guardar, pero tu petición ya me ha llegado.';if(/ocupar/.test(err.message))cargarHuecos()}
 });
 }
 
