@@ -159,25 +159,30 @@ a{color:inherit}
 .night.live .wa:has(.tl){justify-content:flex-start}
 /* morning list */
 .morning{padding:clamp(56px,7vw,104px) var(--m)}
-.mhead{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);gap:0 32px;margin-bottom:36px;align-items:end}
-.mhead h2{grid-column:2;font-size:clamp(36px,4.6vw,68px)}
-.mhead p{grid-column:1;grid-row:1;max-width:32ch}
-.board{display:grid;gap:4px}
-.row{display:grid;grid-template-columns:110px minmax(0,2.2fr) minmax(0,1.6fr) minmax(0,1fr) 150px;gap:16px;align-items:center;min-height:64px;padding:10px 18px;background:var(--paper2);border:0;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:background .15s}
-.row:hover{background:#e1eae6}
-.row .k{font-weight:800;font-stretch:78%;font-size:22px}
-.row .n{font-size:clamp(18px,1.6vw,22px);font-weight:500}
-.row .d{font-variant-numeric:tabular-nums}
-.row .st{justify-self:end;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
-.st.mover{background:var(--night);color:var(--on)}
-.st.meter{background:var(--ok);color:#fff}
-.st.oir{background:var(--hueco);color:var(--ink)}
-.st.conf{background:#ddd;color:var(--ink)}
-.row .more{grid-column:1/-1;display:none;font-size:16px;max-width:70ch;padding-bottom:6px}
-.row[aria-expanded=true]{background:var(--night);color:var(--on)}
-.row[aria-expanded=true] .more{display:block}
-.row[aria-expanded=true] .st{background:var(--on);color:var(--ink)}
-.bsample{font-size:14px;color:var(--soft);margin-top:14px}
+.morning{background:var(--paper2)}
+.hoja2{display:grid;grid-template-columns:var(--ax) minmax(0,1fr);gap:40px 32px;align-items:center}
+.hoja2>div{min-width:0}
+.hoja{max-width:680px}
+@media(max-width:900px){.hoja2{grid-template-columns:minmax(0,1fr)}}
+.mtxt{display:flex;flex-direction:column;gap:18px}
+.mtxt h2{font-size:clamp(40px,5vw,68px)}
+.mtxt .m1{font-size:19px;line-height:1.5;color:var(--soft);max-width:46ch;margin:0}
+.mtxt .m2{font-size:17px;line-height:1.5;max-width:42ch;margin:0}
+.bsample{font-size:14px;color:var(--soft);margin:0}
+.hoja{background:var(--bg);border-radius:4px;padding:32px 36px;box-shadow:0 24px 50px -30px rgba(16,48,43,.45);transform:rotate(-.6deg)}
+.hcab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--night)}
+.hcab b{font-size:26px;font-weight:800;font-stretch:80%}
+.hcab span{font-size:15px;font-weight:600;color:var(--ok)}
+.tarea{display:flex;gap:16px;align-items:flex-start;width:100%;padding:16px 4px;border:0;border-bottom:1px dashed #c9d6d1;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;min-height:44px}
+.tarea:last-child{border-bottom:0}
+.caja{flex:none;width:26px;height:26px;border:2px solid var(--night);border-radius:6px;display:flex;align-items:center;justify-content:center;color:transparent;margin-top:1px;transition:background .2s,border-color .2s,color .2s}
+.tarea[aria-pressed=true] .caja{background:var(--ok);border-color:var(--ok);color:#fff}
+.tarea .q{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tarea .t{font-size:19px}
+.tarea .t b{font-weight:800;font-stretch:80%}
+.tarea .w{font-size:15px;color:var(--soft)}
+.tarea[aria-pressed=true] .t{text-decoration:line-through;color:var(--soft)}
+@media(max-width:520px){.hoja{padding:24px 20px;transform:none}.tarea .t{font-size:17px}}
 /* limits */
 .limits{background:#1b2421;color:var(--on);padding:clamp(56px,7vw,104px) var(--m);display:grid;grid-template-columns:var(--ax) minmax(0,1fr);gap:32px}
 .limits h2{font-size:clamp(36px,4.6vw,68px)}
@@ -231,14 +236,12 @@ input:focus,select:focus{border-color:var(--act)}
 .foot .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--on2)}
 @media(max-width:900px){
  .pair{grid-template-columns:minmax(0,1fr)}
- .row{grid-template-columns:90px minmax(0,1fr) auto}
- .row .d2,.row .f{display:none}
 }
 @media(max-width:700px){
  :root{--ax:0}
- .hero,.nhead,.stage,.mhead,.limits,.case,.demo{grid-template-columns:minmax(0,1fr);gap:20px}
- .hero h1,.hero .act,.nhead h2,.mhead h2{grid-column:1}
- .hero .lead,.nhead p,.mhead p{grid-row:auto}
+ .hero,.nhead,.stage,.limits,.case,.demo{grid-template-columns:minmax(0,1fr);gap:20px}
+ .hero h1,.hero .act,.nhead h2{grid-column:1}
+ .hero .lead,.nhead p{grid-row:auto}
  .hero{padding-top:56px}
  .hero h1{font-size:clamp(34px,9.6vw,56px)}
  .hero .act{grid-row:auto}
@@ -249,8 +252,6 @@ input:focus,select:focus{border-color:var(--act)}
  .price{grid-template-columns:minmax(0,1fr)}
  .pf{min-height:0}
  form{grid-template-columns:minmax(0,1fr)}
- .row{grid-template-columns:minmax(0,1fr) auto}
- .row .k{grid-column:1/-1;font-size:18px}
 }
 @media(max-width:620px){.vs{grid-template-columns:1fr}.vs .antes{padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -323,12 +324,22 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 </section>
 
 <section class="morning" id="lista" aria-labelledby="t-lista">
- <div class="mhead">
+ <div class="hoja2">
+ <div class="mtxt">
   <h2 id="t-lista">El lunes empieza ordenado</h2>
-  <p>Antes del primer paciente ya sabéis qué pasó el fin de semana y qué falta: día, hora, fisio, paciente y teléfono, en el orden en que se pasa a la agenda. Pulsa una fila.</p>
+  <p class="m1">Antes del primer paciente ya sabéis qué pasó el fin de semana y qué falta, en el orden en que se pasa a la agenda.</p>
+  <p class="m2">Lo vais pasando y lo vais tachando. Cuando no queda nada, el fin de semana está cerrado.</p>
+  <p class="bsample">Ejemplo, con nombres y teléfonos inventados.</p>
  </div>
- <div class="board" id="board" data-ui></div>
- <p class="bsample">Lista de ejemplo, con nombres y teléfonos inventados.</p>
+ <div class="hoja" id="board" data-ui>
+  <div class="hcab"><b>Lunes, 8:30</b><span id="quedan" aria-live="polite">Quedan 5 de 5</span></div>
+  <button class="tarea" type="button" aria-pressed="false"><span class="caja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="q"><span class="t"><b>Quitar</b> · Marta R. · lun 11:00 · Laura</span><span class="w">La soltó el domingo; sigue en la lista de espera.</span></span></button>
+  <button class="tarea" type="button" aria-pressed="false"><span class="caja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="q"><span class="t"><b>Meter</b> · Rosa M. · lun 11:00 · Laura</span><span class="w">Cogió el hueco de Marta desde la lista de espera.</span></span></button>
+  <button class="tarea" type="button" aria-pressed="false"><span class="caja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="q"><span class="t"><b>Meter</b> · Ana P. · lun 18:45 · Laura</span><span class="w">Nueva: un tirón en la espalda, el domingo por la noche.</span></span></button>
+  <button class="tarea" type="button" aria-pressed="false"><span class="caja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="q"><span class="t"><b>Llamar</b> · +34 600 000 106</span><span class="w">Quiere anular y no dice cuál.</span></span></button>
+  <button class="tarea" type="button" aria-pressed="false"><span class="caja"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span class="q"><span class="t"><b>Avisar</b> · Luis G. · lun 9:30 · Laura</span><span class="w">No contestó al recordatorio del sábado.</span></span></button>
+ </div>
+ </div>
 </section>
 
 <section class="fit" id="para" aria-labelledby="t-para">
@@ -540,16 +551,8 @@ if(live){
  frame();
 }else show(2);
 
-const R=[
- {k:'Quitar',n:'Marta R.',d:'lun 11:00',f:'Laura',st:'mover',lab:'Quitar cita',more:'La soltó el domingo a las 21:49: no había otra hora con Laura. Sigue en la lista de espera. Motivo que dio: «me ha salido una cosa del médico».'},
- {k:'Meter',n:'Rosa M.',d:'lun 11:00',f:'Laura',st:'meter',lab:'Cita nueva',more:'Cogió el hueco de Marta a las 22:11, desde la lista de espera. Teléfono +34 600 000 102.'},
- {k:'Meter',n:'Ana P.',d:'lun 18:45',f:'Laura',st:'meter',lab:'Cita nueva',more:'Escribió el domingo a las 23:05 con un tirón en la espalda y eligió esa hora un minuto después. Teléfono +34 600 000 105.'},
- {k:'Llamar',n:'Número nuevo',d:'+34 600 000 106',f:'—',st:'oir',lab:'Llamar',more:'Escribe desde un número que no está en vuestra agenda. Quiere anular y no dice cuál. Motivo que dio: «tengo médico».'},
- {k:'Avisar',n:'Luis G.',d:'lun 9:30',f:'Laura',st:'conf',lab:'Sin confirmar',more:'No contestó al recordatorio del sábado. Teléfono +34 600 000 104.'},
-];
-const board=document.getElementById('board');
-board.innerHTML=R.map((r,i)=>`<button class="row" type="button" aria-expanded="${i===0}"><span class="k">${esc(r.k)}</span><span class="n">${esc(r.n)}</span><span class="d d2">${esc(r.d)}</span><span class="f">${esc(r.f)}</span><span class="st ${r.st}">${esc(r.lab)}</span><span class="more">${esc(r.more)}</span></button>`).join('');
-board.addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const open=b.getAttribute('aria-expanded')==='true';board.querySelectorAll('.row').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(!open))});
+const board=document.getElementById('board'),quedan=document.getElementById('quedan');
+board.addEventListener('click',e=>{const b=e.target.closest('.tarea');if(!b)return;b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));const n=board.querySelectorAll('.tarea[aria-pressed=false]').length;quedan.textContent=n?`Quedan ${n} de 5`:'Todo pasado ✓'});
 
 // UTM: de dónde viene la visita (p. ej. ?utm_source=whatsapp&utm_medium=referido&utm_campaign=r01).
 // Se guardan al llegar y viajan con el lead al CRM, en su «fuente».
