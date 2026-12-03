@@ -250,7 +250,7 @@ input:focus,select:focus{border-color:var(--act)}
 .prob{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .prob legend{font-weight:600;margin-bottom:10px;padding:0}
 .prob .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer}
-.prob .chip input{width:20px;min-height:20px;margin:0;accent-color:var(--night)}
+.prob .chip input{width:20px;height:20px;min-height:20px;margin:0;flex-shrink:0;accent-color:var(--night)}
 .prob .chip:has(input:checked){background:var(--night);color:#fff}
 .prob .otra{flex:1 1 100%;margin-top:6px}
 .ck{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px}
@@ -290,6 +290,16 @@ input:focus,select:focus{border-color:var(--act)}
 /* maqueta 2-dic: hero más largo, vídeo en el móvil, para quién */
 .hero h1{font-size:clamp(30px,5.6vw,92px)}
 @media(max-width:620px){.hero h1{font-size:8.2vw}.night h2,.night.live h2{font-size:8.2vw}}
+/* móvil (3-dic, Iván «en el móvil no se ve muy bien»): el justificado abría ríos en columnas de 350 px; la cabecera
+   partía en dos filas (logo arriba, botón abajo); y las opciones del formulario salían de anchos distintos */
+@media(max-width:620px){
+  p{text-align:start!important;hyphens:manual!important;-webkit-hyphens:manual!important}
+  .top{flex-wrap:nowrap;gap:12px;padding-top:12px;padding-bottom:12px}
+  .mark img{height:22px}
+  .top .btn{margin-left:auto;padding:10px 14px;font-size:15px;white-space:nowrap}
+  .prob .chip{flex:1 1 100%}
+  .prob .chip input{flex-shrink:0}
+}
 .mvid{display:none}
 .mvid .frame{position:relative;aspect-ratio:9/16;max-width:360px;margin:0 auto;background:var(--night2);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:22px}
 .mvid .frame .top2{display:flex;justify-content:space-between;font-size:14px;color:var(--on2)}
