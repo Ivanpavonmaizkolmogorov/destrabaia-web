@@ -14,7 +14,13 @@ FORMULARIO = 'https://facturas.destrabaia.com/api/facturas/leads/entrada'
 DOMINIO = 'www.destrabaia.com'
 #: Contador de visitas sin cookies (GoatCounter, cuenta «destrabaia»): no hace falta aviso de cookies. Cuenta visitas por
 #: página y por campaña (`utm_campaign`), que es donde va el código neutro de cada referido (r01, r02…).
-CONTADOR = ('<script data-goatcounter="https://destrabaia.goatcounter.com/count" async '
+#: Las visitas de Iván no cuentan: abriendo una vez `?soyyo` en cada navegador queda `skipgc` en ese navegador, que es
+#: la marca con la que GoatCounter se salta el recuento (`?soyyo=no` lo quita). Va antes del contador, para que ya cuente
+#: esa misma carga.
+CONTADOR = ('<script>try{var q=new URLSearchParams(location.search).get("soyyo");'
+            'if(q!==null){q==="no"?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t");'
+            'history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}</script>'
+            '<script data-goatcounter="https://destrabaia.goatcounter.com/count" async '
             'src="https://gc.zgo.at/count.js"></script>')
 
 CABECERA = """<!doctype html>
