@@ -320,7 +320,9 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 .fitcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px 48px}
 .fitcols h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:14px}
 .fitcols ul{margin:0;padding-left:1.1em;display:grid;gap:10px}
-.demo .yo{margin-top:24px;font-size:17px;color:var(--soft)}
+.demo .yo{font-size:17px;color:var(--soft);margin:0}
+.demo .yo-f{display:flex;align-items:center;gap:16px;margin-top:24px}
+.demo .yo-f img{width:80px;height:80px;border-radius:50%;flex-shrink:0;object-fit:cover}
 .demo .yo b{color:var(--ink)}
 .trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .estado{font-size:14px}
@@ -444,7 +446,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <div class="side">
   <h2 id="t-demo">Pide la demo</h2>
   <p>Veinte minutos. Elegís la hora aquí mismo, empezamos por lo que os pesa y os digo con franqueza si os encaja. Si no os encaja, os lo digo ahí mismo.</p>
-  <p class="yo"><b>Iván Pavón</b> · monta el guardia y lo lleva. Cabra (Córdoba).</p>
+  <div class="yo-f"><img src="/marca/ivan-160.jpg" srcset="/marca/ivan-160.jpg 1x, /marca/ivan-320.jpg 2x" width="80" height="80" alt="Iván Pavón" loading="lazy"><p class="yo"><b>Iván Pavón</b> · monta el guardia y lo lleva. Cabra (Córdoba).</p></div>
  </div>
  <form id="f" novalidate>
   <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
