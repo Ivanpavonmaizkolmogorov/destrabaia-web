@@ -527,7 +527,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <form id="f" novalidate>
   <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
   <label>Teléfono (WhatsApp)<input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required></label>
-  <fieldset class="full prob"><legend>¿Qué os pesa hoy cuando cerráis? Marca al menos una</legend>
+  <fieldset class="full prob"><legend>¿Qué os pesa hoy cuando cerráis? Opcional</legend>
    <label class="chip"><input type="checkbox" name="problema" value="mensajes de pacientes que se acumulan sin respuesta">Mensajes de pacientes que se acumulan sin respuesta</label>
    <label class="chip"><input type="checkbox" name="problema" value="recordatorios a mano">Recordatorios de cita a mano</label>
    <label class="chip"><input type="checkbox" name="problema" value="anulaciones que dejan horas vacías">Anulaciones que dejan horas vacías</label>
@@ -722,7 +722,6 @@ f.addEventListener('submit',async e=>{
  e.preventDefault();
  if(!v('f-nombre')||!v('f-tel')){st.className='estado err';st.textContent='Falta tu nombre o tu teléfono.';return}
  const marcado=[...f.querySelectorAll('input[name=problema]:checked')].map(x=>x.value);
- if(!marcado.length&&!v('f-otra')){st.className='estado err';st.textContent='Marca qué os pesa, o cuéntalo en «Otra cosa»: así la demo va a eso.';return}
  if(!document.getElementById('f-ok').checked){st.className='estado err';st.textContent='Marca la casilla de los datos para poder escribirte.';return}
  const datos={nombre:v('f-nombre'),telefono:v('f-tel'),fuente:(utm()||'Página del Guardia').slice(0,120),dolor:marcado.concat(v('f-otra')?[v('f-otra')]:[]).join('; ').slice(0,500),consentimiento:'si',web:v('f-web')};
  if(!ENDPOINT){pasoDos(marcado);return}
