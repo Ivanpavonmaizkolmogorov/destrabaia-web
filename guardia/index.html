@@ -764,6 +764,10 @@ addEventListener('scroll',()=>{const y2=scrollY,r=n.getBoundingClientRect(),dent
 h.classList.toggle('fuera',dentro||(y2>y&&y2>h.offsetHeight*2));y=y2},{passive:true})})();
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get("utm_campaign");var w=document.querySelector(".wa-yo a");if(c&&w&&/^[\w-]{1,20}$/.test(c)){w.href+=encodeURIComponent(" ("+c+")")}})();</script>
+<script>/* reproducciones del vídeo, como eventos de GoatCounter (sin cookies; respeta ?soyyo). Con el código del referido si lo hay */
+(function(){var v=document.querySelector('.vid video');if(!v)return;var c=new URLSearchParams(location.search).get('utm_campaign');c=c&&/^[\w-]{1,20}$/.test(c)?'-'+c:'';var hecho={};
+function cuenta(q){if(hecho[q])return;hecho[q]=1;var go=function(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'video-mientras-dormias-'+q+c,title:'Vídeo «Mientras dormías»: '+q,event:true})};window.goatcounter&&window.goatcounter.count?go():setTimeout(go,1500)}
+v.addEventListener('play',function(){cuenta('play')});v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5)cuenta('mitad')});v.addEventListener('ended',function(){cuenta('entero')})})();</script>
 
 <script>try{var q=new URLSearchParams(location.search).get("soyyo");if(q!==null){q==="no"?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t");history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}</script><script data-goatcounter="https://destrabaia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
