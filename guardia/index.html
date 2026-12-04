@@ -64,8 +64,7 @@ a{color:inherit}
 .dcab span{font-size:14px;font-weight:600;padding-bottom:8px;border-bottom:2px solid var(--ocre)}
 .dcab span+span{border-bottom-color:var(--act)}
 .dfila{padding:20px 0;border-bottom:1px solid #d3dedb}
-.dfila p,.hist p,.nhd p{hyphens:manual!important;-webkit-hyphens:manual!important}
-.dfila p{text-align:left!important;font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.dfila p{font-size:clamp(17px,1.3vw,19px);line-height:1.5}
 .dfila .hoy{color:var(--soft)}
 .dfila .con{font-weight:500}
 .dfila .lado{display:none}
@@ -76,7 +75,7 @@ a{color:inherit}
 .nhd p{color:var(--soft);max-width:32ch;text-align:left!important}
 .hist{display:grid;gap:clamp(40px,5vw,72px)}
 .hist article{max-width:56ch}
-.hist p{text-align:left!important;font-size:clamp(17px,1.35vw,20px);line-height:1.55;margin-bottom:12px}
+.hist p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;margin-bottom:12px}
 .hist .hora{font-stretch:78%;font-weight:800;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:22px 0 10px}
 .hist .hora:first-child{margin-top:0}
 .hist .fin{margin-top:18px;padding-left:14px;border-left:3px solid var(--ocre);font-weight:600}
@@ -332,11 +331,10 @@ input:focus,select:focus{border-color:var(--act)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 /* maqueta 2-dic: hero más largo, vídeo en el móvil, para quién */
 .hero h1{font-size:clamp(30px,5.6vw,92px)}
-@media(max-width:620px){.hero h1{font-size:8.2vw}.night h2,.night.live h2{font-size:8.2vw}}
+@media(max-width:620px){.hero .lead{font-size:18px}.hero h1{font-size:8.2vw}.night h2,.night.live h2{font-size:8.2vw}}
 /* móvil (3-dic, Iván «en el móvil no se ve muy bien»): el justificado abría ríos en columnas de 350 px; la cabecera
    partía en dos filas (logo arriba, botón abajo); y las opciones del formulario salían de anchos distintos */
 @media(max-width:620px){
-  p{text-align:start!important;hyphens:manual!important;-webkit-hyphens:manual!important}
   .top{flex-wrap:nowrap;gap:12px;padding-top:12px;padding-bottom:12px}
   .mark img{height:22px}
   .top .btn{margin-left:auto;padding:10px 14px;font-size:15px;white-space:nowrap}
@@ -422,21 +420,21 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
    <p>Dos minutos después, el resto. Lleva semanas con la espalda así, el dolor no la deja dormir, las pastillas no le hacen nada. Está desesperada. Se acuerda de la fisio que la trató una vez.</p>
    <p class="hora">21:59</p>
    <p>Ya tiene una hora guardada para mañana a las 12, con esa fisio. Da las gracias y se despide.</p>
-   <p class="fin">Esa noche se acostó sabiendo que al día siguiente alguien la iba a ver.</p>
+   <p class="fin">Esa noche se acostó sabiendo que al día siguiente alguien la iba a ver. Y en la clínica nadie tuvo que coger el móvil.</p>
   </article>
   <article>
    <p class="hora">Viernes, 6:46</p>
    <p>A una madre se le acaba de poner malo el niño, y tiene cita a media mañana. Escribe pidiendo perdón por la hora y por avisar tan tarde.</p>
    <p class="hora">6:48</p>
    <p>Ya tiene la cita cambiada al viernes siguiente, con la misma fisio. Y la clínica, al abrir, sabe que esa hora ha quedado libre.</p>
-   <p class="fin">Se quedó con su hijo sin tener que estar pendiente de llamar a las nueve y media.</p>
+   <p class="fin">Se quedó con su hijo sin estar pendiente de llamar a las nueve y media. Y la clínica abrió sabiendo ya qué hora tenía libre.</p>
   </article>
   <article>
    <p class="hora">Martes, 22:23</p>
    <p>Un paciente tiene cita el jueves a primera hora. Escribe para pedir la dirección.</p>
    <p class="hora">22:23</p>
    <p>Ese mismo minuto la tiene: la calle, el número y el pueblo. Da las gracias.</p>
-   <p class="fin">No ha tenido que esperar a la mañana, ni llamar a nadie, para saber a dónde ir.</p>
+   <p class="fin">No tuvo que esperar a la mañana para saber a dónde ir. Para él, la clínica seguía abierta.</p>
   </article>
  </div>
 </section>
@@ -521,7 +519,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <div class="pf a">
   <h2>Cada mes</h2>
   <p class="for">Para una clínica que quiere cerrar sabiendo que sus pacientes siguen atendidos.</p>
-  <p class="inc">Sin permanencia: se cancela a final de mes. Los mensajes de Meta se pasan a coste, sin margen. El número de WhatsApp va a nombre de la clínica y, si un día lo dejáis, se queda con vosotros.</p>
+  <p class="inc">Es una suscripción mensual. Los mensajes de Meta se pasan a coste, sin margen. El número de WhatsApp va a nombre de la clínica y, si un día lo dejáis, se queda con vosotros.</p>
   <div class="num"><a class="btn" href="#demo">Quiero verlo</a></div>
  </div>
  <div class="pf b">
@@ -536,7 +534,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
   <h2 id="t-demo">Vedlo contestando</h2>
   <p>Elegís la hora aquí mismo y empezamos por lo que os pesa. Si no os encaja, os lo digo ahí mismo.</p>
   <div class="yo-f"><img src="/marca/ivan-160.jpg" srcset="/marca/ivan-160.jpg 1x, /marca/ivan-320.jpg 2x" width="80" height="80" alt="Iván Pavón" loading="lazy"><p class="yo"><b>Iván Pavón</b> · monta el guardia y lo lleva. Cabra (Córdoba).</p></div>
-  <p class="wa-yo">¿Preferís escribirme? <a href="https://wa.me/34669296781?text=Hola%20Iv%C3%A1n%2C%20vengo%20de%20la%20web%20de%20El%20Guardia" target="_blank" rel="noopener">Por WhatsApp, al 669 296 781</a>.</p>
+  <p class="wa-yo">¿Preferís escribirme? <a href="https://wa.me/34669296781?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20El%20Guardia%20y%20quiero%20verlo%20funcionando%20en%20mi%20cl%C3%ADnica." target="_blank" rel="noopener">Por WhatsApp, al 669 296 781</a>.</p>
  </div>
  <form id="f" novalidate>
   <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
@@ -571,7 +569,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <footer class="foot">
  <div class="tops"><span>El Guardia · Destraba IA</span><span>Iván Pavón Maíz · Cabra (Córdoba)</span><a href="#arriba">Volver arriba</a></div>
  <a class="big" href="mailto:ivan@destrabaia.com">ivan@<wbr>destrabaia.com</a>
- <div class="meta"><span>El WhatsApp de guardia para clínicas de fisioterapia</span><span>Sin permanencia</span><span>Cabra, 2026</span></div>
+ <div class="meta"><span>El WhatsApp de guardia para clínicas de fisioterapia</span><span>Suscripción mensual</span><span>Cabra, 2026</span></div>
 </footer>
 
 <script>window.GUARDIA_ENDPOINT = 'https://facturas.destrabaia.com/api/facturas/leads/entrada';
@@ -761,6 +759,7 @@ f2.addEventListener('submit',async e=>{
 addEventListener('scroll',()=>{const y2=scrollY,r=n.getBoundingClientRect(),dentro=r.top<=h.offsetHeight&&r.bottom>innerHeight*.5;
 h.classList.toggle('fuera',dentro||(y2>y&&y2>h.offsetHeight*2));y=y2},{passive:true})})();
 </script>
+<script>(function(){var c=new URLSearchParams(location.search).get("utm_campaign");var w=document.querySelector(".wa-yo a");if(c&&w&&/^[\w-]{1,20}$/.test(c)){w.href+=encodeURIComponent(" ("+c+")")}})();</script>
 
 <script>try{var q=new URLSearchParams(location.search).get("soyyo");if(q!==null){q==="no"?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t");history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}</script><script data-goatcounter="https://destrabaia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
