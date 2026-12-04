@@ -282,13 +282,21 @@ input:focus,select:focus{border-color:var(--act)}
 #f2{align-self:start;align-content:start}
 .cita{border:0;margin:0;padding:0;display:grid;gap:10px}
 .cita legend{font-weight:600;margin-bottom:4px;padding:0}
-.cita .dia{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.cita .dia b{width:4.2em;font-size:17px}
+.cita .dias{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.cita .dias::-webkit-scrollbar{display:none}
+.cita .dias button{flex:1 0 auto;min-height:56px;padding:6px 12px;border:1.5px solid #c9d3cf;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.15;cursor:pointer;display:grid;justify-items:center}
+.cita .dias button b{font-size:20px}
+.cita .dias button[aria-selected=true]{border-color:var(--night);border-width:2px;box-shadow:inset 0 -4px 0 #b08b45}
+.cita .horas{margin-top:4px}
+.cita .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px}
+.cita .horas[hidden]{display:none}
+.cita .horas .chip{justify-content:center}
 .cita .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer;font-variant-numeric:tabular-nums}
 .cita .chip input{position:absolute;opacity:0;pointer-events:none}
 .cita .chip:has(input:checked){background:var(--night);color:#fff}
 .cita .chip:has(input:focus-visible){outline:2px solid var(--night);outline-offset:2px}
-.cita .otro-dia{justify-self:start}
+.cita .otro-dia{justify-self:start;background:none!important;color:var(--ink)!important;padding:8px 0;text-decoration:underline;text-underline-offset:4px}
+.cita .otro-dia:has(input:checked){font-weight:600}
 .prob{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .prob legend{font-weight:600;margin-bottom:10px;padding:0}
 .prob .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;background:var(--paper2);font-weight:400;font-size:17px;cursor:pointer}
@@ -732,7 +740,13 @@ const pasoDos=marcado=>{
 const cargarHuecos=async()=>{
  if(!ENDPOINT)return;
  try{const j=await (await fetch(ENDPOINT.replace(/\/?$/,'/huecos'))).json();const h=(j.huecos||[]).slice(0,6);if(!h.length)return;
-  document.getElementById('f2-dias').innerHTML=h.map(d=>`<div class="dia"><b>${esc(d.nombre)}</b>${d.horas.map(t=>`<label class="chip"><input type="radio" name="cita" value="${esc(d.dia+' '+t)}">${esc(t)}</label>`).join('')}</div>`).join('');
+  /* primero el día (una fila de botones) y debajo sólo las horas de ese día: en el móvil caben sin hacer una lista larga */
+  const caja=document.getElementById('f2-dias');
+  caja.innerHTML=`<div class="dias" role="tablist">${h.map((d,i)=>{const [s,n]=d.nombre.split(' ');return `<button type="button" role="tab" aria-selected="${i?'false':'true'}" data-i="${i}">${esc(s)}<b>${esc(n||'')}</b></button>`}).join('')}</div>`
+   +h.map((d,i)=>`<div class="horas" role="tabpanel"${i?' hidden':''}>${d.horas.map(t=>`<label class="chip"><input type="radio" name="cita" value="${esc(d.dia+' '+t)}">${esc(t)}</label>`).join('')}</div>`).join('');
+  caja.querySelector('.dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+   caja.querySelectorAll('.dias button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+   caja.querySelectorAll('.horas').forEach((p,i)=>{p.hidden=String(i)!==b.dataset.i});});
   document.getElementById('f2-cita').hidden=false;document.getElementById('f2-boton').textContent='Reservar';
   document.getElementById('f2-msg').querySelector('b').textContent='Recibido. Elige hora para la demo, o te escribo por WhatsApp hoy o mañana.';
  }catch(e){}
