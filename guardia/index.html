@@ -304,6 +304,7 @@ input:focus,select:focus{border-color:var(--act)}
 .foot{background:var(--night);color:var(--on);padding:40px var(--m) 28px;display:grid;gap:clamp(64px,10vw,140px)}
 .foot .tops{display:flex;flex-wrap:wrap;gap:12px 40px;font-size:14px;color:var(--on2)}
 .foot .tops a{margin-left:auto;color:var(--on)}
+.foot .tel{display:inline-block;margin-top:14px;font-size:clamp(18px,2vw,24px);font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
 .foot .big{font-size:clamp(28px,4vw,56px);font-stretch:78%;font-weight:800;letter-spacing:-.03em;line-height:.95;text-decoration:none;overflow-wrap:anywhere}
 .foot .big:hover{text-decoration:underline;text-decoration-thickness:4px}
 .foot .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--on2)}
@@ -573,6 +574,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <footer class="foot">
  <div class="tops"><span>El Guardia · Destraba IA</span><span>Iván Pavón Maíz · Cabra (Córdoba)</span><a href="#arriba">Volver arriba</a></div>
  <a class="big" href="mailto:ivan@destrabaia.com">ivan@<wbr>destrabaia.com</a>
+ <a class="tel" href="https://wa.me/34669296781?text=Hola%20Iv%C3%A1n%2C%20he%20visto%20la%20web%20de%20El%20Guardia%20y%20me%20gustar%C3%ADa%20saber%20un%20poco%20m%C3%A1s." target="_blank" rel="noopener">WhatsApp · 669 296 781</a>
  <div class="meta"><span>El WhatsApp de guardia para clínicas de fisioterapia</span><span>Suscripción mensual</span><span>Cabra, 2026</span></div>
 </footer>
 
@@ -762,7 +764,7 @@ f2.addEventListener('submit',async e=>{
 addEventListener('scroll',()=>{const y2=scrollY,r=n.getBoundingClientRect(),dentro=r.top<=h.offsetHeight&&r.bottom>innerHeight*.5;
 h.classList.toggle('fuera',dentro||(y2>y&&y2>h.offsetHeight*2));y=y2},{passive:true})})();
 </script>
-<script>(function(){var c=new URLSearchParams(location.search).get("utm_campaign");var w=document.querySelector(".wa-yo a");if(c&&w&&/^[\w-]{1,20}$/.test(c)){w.href+=encodeURIComponent(" ("+c+")")}})();</script>
+<script>(function(){var c=new URLSearchParams(location.search).get("utm_campaign");if(c&&/^[\w-]{1,20}$/.test(c)){document.querySelectorAll(".wa-yo a,.foot .tel").forEach(function(w){w.href+=encodeURIComponent(" ("+c+")")})}})();</script>
 <script>/* Lo que hace cada visita, como eventos de GoatCounter (sin cookies; ?soyyo los apaga en ese navegador).
    Cada evento sale una vez por visita, como «ev/<qué>~<código del referido>», y la app de leads (destrabaia-facturas,
    server/visitas.py) los lee para pintar el recorrido. Cambiar un nombre aquí es cambiarlo allí. */
@@ -783,7 +785,7 @@ if(v){v.addEventListener('play',function(){ev('video-play')});v.addEventListener
 /* botones y enlaces */
 document.addEventListener('click',function(e){var a=e.target.closest('a,button,summary');if(!a)return;
  if(a.matches('a[href="#demo"]'))ev('clic-quiero-verlo');
- else if(a.closest('.wa-yo'))ev('clic-whatsapp');
+ else if(a.closest('.wa-yo')||a.matches('.foot .tel'))ev('clic-whatsapp');
  else if(a.matches('.seg'))ev('escena-pulsada');
  else if(a.matches('.tarea'))ev('lista-tachada');
  else if(a.matches('summary')){var d=a.parentNode,i=[].indexOf.call(d.parentNode.querySelectorAll('details'),d)+1;if(!d.open)ev('pregunta-'+i,a.textContent.trim())}
