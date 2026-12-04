@@ -42,6 +42,35 @@ a{color:inherit}
 .hero .lead{grid-column:1;font-size:clamp(18px,1.4vw,21px);line-height:1.5;margin-bottom:32px}
 .hero .act{grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;animation:fade .6s .5s both}
 .hero .act small{font-size:14px;color:var(--soft)}
+/* pains: hoy / con el guardia */
+.dolor{background:var(--paper2);padding:clamp(48px,7vw,104px) var(--m)}
+.dolor h2{font-size:clamp(36px,4.6vw,68px);margin-bottom:clamp(28px,3.4vw,48px)}
+.dtabla{display:grid;gap:0}
+.dcab,.dfila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,64px)}
+.dcab span{font-size:14px;font-weight:600;padding-bottom:8px;border-bottom:2px solid var(--ocre)}
+.dcab span+span{border-bottom-color:var(--act)}
+.dfila{padding:20px 0;border-bottom:1px solid #d3dedb}
+.dfila p,.hist p,.nhd p{hyphens:manual!important;-webkit-hyphens:manual!important}
+.dfila p{text-align:left!important;font-size:clamp(17px,1.3vw,19px);line-height:1.5}
+.dfila .hoy{color:var(--soft)}
+.dfila .con{font-weight:500}
+.dfila .lado{display:none}
+@media(max-width:760px){.dcab{display:none}.dfila{grid-template-columns:minmax(0,1fr);gap:10px}.dfila .lado{display:block;font-size:14px;font-weight:600;color:var(--ocre-t)}.dfila .con .lado{color:var(--act2)}}
+/* real nights */
+.noches{padding:clamp(56px,8vw,120px) var(--m);display:grid;grid-template-columns:var(--ax) minmax(0,1fr);gap:32px}
+.noches h2{font-size:clamp(36px,4.6vw,68px);margin-bottom:16px}
+.nhd p{color:var(--soft);max-width:32ch;text-align:left!important}
+.hist{display:grid;gap:clamp(40px,5vw,72px)}
+.hist article{max-width:56ch}
+.hist p{text-align:left!important;font-size:clamp(17px,1.35vw,20px);line-height:1.55;margin-bottom:12px}
+.hist .hora{font-stretch:78%;font-weight:800;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:22px 0 10px}
+.hist .hora:first-child{margin-top:0}
+.hist .fin{margin-top:18px;padding-left:14px;border-left:3px solid var(--ocre);font-weight:600}
+.vid{margin:32px 0 0;max-width:300px}
+.vid video{display:block;width:100%;height:auto;background:var(--night)}
+.vid figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.nhd{align-self:start;position:sticky;top:96px}
+@media(max-width:900px){.noches{grid-template-columns:minmax(0,1fr)}.nhd{display:contents}.hist{order:5}.vid{order:9;margin-top:8px}}
 @keyframes rise{from{transform:translateY(105%)}}
 @keyframes fade{from{opacity:0}}
 /* night */
@@ -321,6 +350,8 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 .fitcols h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:14px}
 .fitcols ul{margin:0;padding-left:1.1em;display:grid;gap:10px}
 .demo .yo{font-size:17px;color:var(--soft);margin:0}
+.demo .wa-yo{font-size:17px;color:var(--soft)}
+.demo .wa-yo a{color:var(--act2);font-weight:600}
 .demo .yo-f{display:flex;align-items:center;gap:16px;margin-top:24px}
 .demo .yo-f img{width:80px;height:80px;border-radius:50%;flex-shrink:0;object-fit:cover}
 .demo .yo b{color:var(--ink)}
@@ -337,7 +368,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <nav class="nav" aria-label="Secciones">
   <a href="#noche">El fin de semana</a><a href="#para">Para quién</a><a href="#lista">Al volver</a><a href="#limites">Lo que no hace</a><a href="#precio">Cómo se contrata</a>
  </nav>
- <a class="btn" href="#demo">Pedir demo</a>
+ <a class="btn" href="#demo">Quiero verlo</a>
 </header>
 
 <main id="arriba">
@@ -345,8 +376,52 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <h1><span class="l"><span>Os vais a casa.</span></span><span class="l"><span>La clínica sigue contestando.</span></span></h1>
  <p class="lead">El Guardia es un segundo WhatsApp de vuestra clínica de fisioterapia, a vuestro nombre. Cuando cierra el mostrador, vuestro WhatsApp manda allí a los pacientes, y el guardia les contesta como lo haría vuestra recepción: con la cita, el fisio y la hora de cada uno. Nadie espera al lunes para saber si tiene hora, y al volver sabéis exactamente qué hay que hacer.</p>
  <div class="act">
-  <a class="btn" href="#demo">Ver una demo de 20 minutos</a>
+  <a class="btn" href="#demo">Quiero verlo</a>
   <small>Os lo enseño en una clínica de prueba montada como la vuestra.</small>
+ </div>
+</section>
+
+<section class="dolor" id="dolor" aria-labelledby="t-dolor">
+ <h2 id="t-dolor">Lo que pasa hoy cuando cerráis</h2>
+ <div class="dtabla">
+  <div class="dcab" aria-hidden="true"><span>Hoy</span><span>Con el guardia</span></div>
+  <div class="dfila"><p class="hoy"><span class="lado">Hoy</span>El lunes abrís con el WhatsApp lleno de mensajes del fin de semana, y lo primero del día es ponerse al día.</p><p class="con"><span class="lado">Con el guardia</span>Cada mensaje ya tiene su respuesta. El lunes no encontráis un montón de mensajes: encontráis una lista.</p></div>
+  <div class="dfila"><p class="hoy"><span class="lado">Hoy</span>Los recordatorios salen a mano, uno a uno. Basta un día o una hora mal copiados para que un paciente se presente cuando no le toca, o coincida con otro.</p><p class="con"><span class="lado">Con el guardia</span>Salen solos de vuestra agenda, con el día, la hora y el fisio tal como están. Nadie copia nada.</p></div>
+  <div class="dfila"><p class="hoy"><span class="lado">Hoy</span>Alguien anula la víspera de un puente y la hora se queda vacía. Hasta la vuelta no se entera nadie, y la lista de espera ni se toca.</p><p class="con"><span class="lado">Con el guardia</span>Esa misma noche la ofrece a vuestra lista de espera. El primero que dice que sí se la queda, y os lo deja apuntado.</p></div>
+  <div class="dfila"><p class="hoy"><span class="lado">Hoy</span>Un paciente con dolor escribe a las diez de la noche y se va a dormir sin saber si mañana le vais a poder ver.</p><p class="con"><span class="lado">Con el guardia</span>En un par de minutos tiene una hora guardada, con su fisio, y vosotros la confirmáis al abrir.</p></div>
+ </div>
+</section>
+
+<!-- Casos reales de producción: siempre sin nombres y contados con nuestras palabras, nunca las del paciente (Iván, 4-dic). -->
+<section class="noches" id="noches" aria-labelledby="t-noches">
+ <div class="nhd">
+  <h2 id="t-noches">Con la clínica cerrada, de verdad</h2>
+  <p>Pasaron en la clínica donde trabaja el guardia. Contadas sin nombres.</p>
+  <figure class="vid"><video src="/video/mientras-dormias.mp4" poster="/video/mientras-dormias.jpg" controls playsinline preload="none" width="720" height="1280"></video><figcaption>Y así se ve desde el móvil. Recreación, con nombres inventados.</figcaption></figure>
+ </div>
+ <div class="hist">
+  <article>
+   <p class="hora">Jueves, 21:56</p>
+   <p>La clínica lleva horas cerrada. Una paciente escribe pidiendo cita para cuanto antes.</p>
+   <p>Dos minutos después, el resto. Lleva semanas con la espalda así, el dolor no la deja dormir, las pastillas no le hacen nada. Está desesperada. Se acuerda de la fisio que la trató una vez.</p>
+   <p class="hora">21:59</p>
+   <p>Ya tiene una hora guardada para mañana a las 12, con esa fisio. Da las gracias y se despide.</p>
+   <p class="fin">Esa noche se acostó sabiendo que al día siguiente alguien la iba a ver.</p>
+  </article>
+  <article>
+   <p class="hora">Viernes, 6:46</p>
+   <p>A una madre se le acaba de poner malo el niño, y tiene cita a media mañana. Escribe pidiendo perdón por la hora y por avisar tan tarde.</p>
+   <p class="hora">6:48</p>
+   <p>Ya tiene la cita cambiada al viernes siguiente, con la misma fisio. Y la clínica, al abrir, sabe que esa hora ha quedado libre.</p>
+   <p class="fin">Se quedó con su hijo sin tener que estar pendiente de llamar a las nueve y media.</p>
+  </article>
+  <article>
+   <p class="hora">Martes, 22:23</p>
+   <p>Un paciente tiene cita el jueves a primera hora. Escribe para pedir la dirección.</p>
+   <p class="hora">22:23</p>
+   <p>Ese mismo minuto la tiene: la calle, el número y el pueblo. Da las gracias.</p>
+   <p class="fin">No ha tenido que esperar a la mañana, ni llamar a nadie, para saber a dónde ir.</p>
+  </article>
  </div>
 </section>
 
@@ -430,23 +505,22 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
  <div class="pf a">
   <h2>Cada mes</h2>
   <p class="for">Para una clínica que quiere cerrar sabiendo que sus pacientes siguen atendidos.</p>
-  <p class="inc">Las noches y los fines de semana atendidos, la lista de cada mañana y un resumen semanal de lo que ha hecho: recordatorios, cancelaciones atendidas y huecos ofrecidos y cubiertos.</p>
   <p class="inc">Sin permanencia: se cancela a final de mes. Los mensajes de Meta se pasan a coste, sin margen. El número de WhatsApp va a nombre de la clínica y, si un día lo dejáis, se queda con vosotros.</p>
-  <div class="num"><a class="btn" href="#demo">Pedir la demo</a></div>
+  <div class="num"><a class="btn" href="#demo">Quiero verlo</a></div>
  </div>
  <div class="pf b">
   <h2>Una vez</h2>
   <p class="for">La puesta en marcha, según vuestro programa de agenda.</p>
   <p class="inc">Conectar la agenda, dar de alta el número a nombre de la clínica y que Meta apruebe los mensajes.</p>
-  <p class="inc">El precio depende del programa que uséis. Os lo doy cerrado en la demo, con plazos reales, antes de empezar nada.</p>
  </div>
 </section>
 
 <section class="demo" id="demo" aria-labelledby="t-demo">
  <div class="side">
-  <h2 id="t-demo">Pide la demo</h2>
-  <p>Veinte minutos. Elegís la hora aquí mismo, empezamos por lo que os pesa y os digo con franqueza si os encaja. Si no os encaja, os lo digo ahí mismo.</p>
+  <h2 id="t-demo">Vedlo contestando</h2>
+  <p>Elegís la hora aquí mismo y empezamos por lo que os pesa. Si no os encaja, os lo digo ahí mismo.</p>
   <div class="yo-f"><img src="/marca/ivan-160.jpg" srcset="/marca/ivan-160.jpg 1x, /marca/ivan-320.jpg 2x" width="80" height="80" alt="Iván Pavón" loading="lazy"><p class="yo"><b>Iván Pavón</b> · monta el guardia y lo lleva. Cabra (Córdoba).</p></div>
+  <p class="wa-yo">¿Preferís escribirme? <a href="https://wa.me/34669296781?text=Hola%20Iv%C3%A1n%2C%20vengo%20de%20la%20web%20de%20El%20Guardia" target="_blank" rel="noopener">Por WhatsApp, al 669 296 781</a>.</p>
  </div>
  <form id="f" novalidate>
   <label>Tu nombre<input id="f-nombre" name="nombre" autocomplete="name" required></label>
@@ -461,11 +535,11 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
   </fieldset>
   <input class="trampa" id="f-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="ck full"><input id="f-ok" type="checkbox" name="consentimiento" required>Acepto que Destraba IA guarde estos datos para contactarme sobre esta demo. Nada más, y se borran si lo pido.</label>
-  <div class="full envio"><button class="btn" type="submit">Quiero la demo</button><span class="estado" id="f-estado" role="status"></span></div>
+  <div class="full envio"><button class="btn" type="submit">Quiero verlo</button><span class="estado" id="f-estado" role="status"></span></div>
  </form>
  <form id="f2" novalidate hidden>
   <div class="full recibido" id="f2-msg" tabindex="-1"><b>Recibido. Te escribo por WhatsApp hoy o mañana.</b><span id="f2-foco"></span></div>
-  <fieldset class="full cita" id="f2-cita" hidden><legend>Elige hora para la demo (20 minutos)</legend><div id="f2-dias"></div>
+  <fieldset class="full cita" id="f2-cita" hidden><legend>Elige hora para la demo</legend><div id="f2-dias"></div>
    <label class="chip otro-dia"><input type="radio" name="cita" value="">Ninguna me va: escríbeme y lo cuadramos</label>
   </fieldset>
   <p class="full">Y dos datos más, si quieres, para llevarla preparada:</p>
