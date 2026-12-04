@@ -764,10 +764,34 @@ addEventListener('scroll',()=>{const y2=scrollY,r=n.getBoundingClientRect(),dent
 h.classList.toggle('fuera',dentro||(y2>y&&y2>h.offsetHeight*2));y=y2},{passive:true})})();
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get("utm_campaign");var w=document.querySelector(".wa-yo a");if(c&&w&&/^[\w-]{1,20}$/.test(c)){w.href+=encodeURIComponent(" ("+c+")")}})();</script>
-<script>/* reproducciones del vídeo, como eventos de GoatCounter (sin cookies; respeta ?soyyo). Con el código del referido si lo hay */
-(function(){var v=document.querySelector('.vid video');if(!v)return;var c=new URLSearchParams(location.search).get('utm_campaign');c=c&&/^[\w-]{1,20}$/.test(c)?'-'+c:'';var hecho={};
-function cuenta(q){if(hecho[q])return;hecho[q]=1;var go=function(){window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'video-mientras-dormias-'+q+c,title:'Vídeo «Mientras dormías»: '+q,event:true})};window.goatcounter&&window.goatcounter.count?go():setTimeout(go,1500)}
-v.addEventListener('play',function(){cuenta('play')});v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5)cuenta('mitad')});v.addEventListener('ended',function(){cuenta('entero')})})();</script>
+<script>/* Lo que hace cada visita, como eventos de GoatCounter (sin cookies; ?soyyo los apaga en ese navegador).
+   Cada evento sale una vez por visita, como «ev/<qué>~<código del referido>», y la app de leads (destrabaia-facturas,
+   server/visitas.py) los lee para pintar el recorrido. Cambiar un nombre aquí es cambiarlo allí. */
+(function(){
+var c=new URLSearchParams(location.search).get('utm_campaign');c=c&&/^[\w-]{1,20}$/.test(c)?'~'+c:'';
+var hecho={},cola=[];
+function manda(n,titulo){window.goatcounter.count({path:'ev/'+n+c,title:titulo||n,event:true})}
+function ev(n,titulo){if(hecho[n])return;hecho[n]=1;if(window.goatcounter&&window.goatcounter.count)manda(n,titulo);else cola.push([n,titulo])}
+var espera=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(espera);cola.splice(0).forEach(function(x){manda(x[0],x[1])})}},500);
+setTimeout(function(){clearInterval(espera)},20000);
+/* hasta dónde llega: cada sección, cuando se ve al menos un 40 % (o casi entera si es más alta que la pantalla) */
+var SECC={dolor:'ver-dolores',noches:'ver-historias',noche:'ver-escena',lista:'ver-lunes',para:'ver-para-quien',limites:'ver-lo-que-no-hace',precio:'ver-precio',demo:'ver-formulario'};
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){ev(SECC[e.target.id]);io.unobserve(e.target)}})},{threshold:[0,.4],rootMargin:'0px 0px -40% 0px'});
+ Object.keys(SECC).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)})}
+/* el vídeo */
+var v=document.querySelector('.vid video');
+if(v){v.addEventListener('play',function(){ev('video-play')});v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5)ev('video-mitad')});v.addEventListener('ended',function(){ev('video-entero')})}
+/* botones y enlaces */
+document.addEventListener('click',function(e){var a=e.target.closest('a,button,summary');if(!a)return;
+ if(a.matches('a[href="#demo"]'))ev('clic-quiero-verlo');
+ else if(a.closest('.wa-yo'))ev('clic-whatsapp');
+ else if(a.matches('.seg'))ev('escena-pulsada');
+ else if(a.matches('.tarea'))ev('lista-tachada');
+ else if(a.matches('summary')){var d=a.parentNode,i=[].indexOf.call(d.parentNode.querySelectorAll('details'),d)+1;if(!d.open)ev('pregunta-'+i,a.textContent.trim())}
+},true);
+/* el formulario: empezar a rellenarlo (enviarlo ya lo cuenta la app como lead) */
+var f=document.getElementById('f');if(f)f.addEventListener('focusin',function(){ev('form-empieza')});
+})();</script>
 
 <script>try{var q=new URLSearchParams(location.search).get("soyyo");if(q!==null){q==="no"?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t");history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}</script><script data-goatcounter="https://destrabaia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
