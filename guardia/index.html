@@ -501,14 +501,14 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
   <p class="intro">Mejor saberlo ahora que descubrirlo dentro de un mes.</p>
  </div>
  <div class="faq">
-  <details><summary>¿Escribe en nuestro programa de agenda?</summary><p>No. Os deja una lista de tareas, y cada una se tacha cuando ya está en la agenda. Lo que no está tachado está por hacer, así que nada se queda a medias por un despiste. Y el control de la agenda sigue siendo vuestro: nada entra en ella sin pasar por vuestras manos.</p></details>
-  <details><summary>¿Y con la clínica abierta?</summary><p>Os avisa y decidís vosotros. Si alguien anula estando vosotros dentro, os lo pasa al WhatsApp de la clínica, os lo deja en la lista y no toca nada.</p></details>
-  <details><summary>¿Coge el teléfono?</summary><p>No. Trabaja en WhatsApp. Las llamadas siguen sonando igual que hoy.</p></details>
-  <details><summary>¿Cuántos huecos va a llenar?</summary><p>Depende de que la gente conteste, y no os voy a dar una cifra que no puedo garantizar. Lo que notáis desde el primer día: los recordatorios dejan de hacerse a mano y el lunes, o la vuelta de un puente, ya no empieza con el WhatsApp lleno.</p></details>
-  <details><summary>¿Da consejo médico?</summary><p>No. Si alguien escribe con dolor, le busca hora cuanto antes: con su fisio, o con quien pueda verle primero si le da igual. El consejo lo da el fisio en consulta.</p></details>
-  <details><summary>¿Y si un paciente manda un audio?</summary><p>No lo escucha. Le pide que, si es para una cita, se lo escriba, y entonces lo resuelve en el momento. El audio os queda en la lista para que lo oigáis al abrir.</p></details>
-  <details><summary>¿Ofrece el mismo hueco a dos personas?</summary><p>Puede ofrecerlo a dos a la vez, pero se lo queda el primero que dice que sí. Al otro le avisa en cuanto se cubre, y no pierde su sitio en la lista.</p></details>
-  <details><summary>¿De quién es el número?</summary><p>De la clínica, a su nombre. Si un día lo dejáis, se queda con vosotros.</p></details>
+  <details name="nohace"><summary>¿Escribe en nuestro programa de agenda?</summary><p>No. Os deja una lista de tareas, y cada una se tacha cuando ya está en la agenda. Lo que no está tachado está por hacer, así que nada se queda a medias por un despiste. Y el control de la agenda sigue siendo vuestro: nada entra en ella sin pasar por vuestras manos.</p></details>
+  <details name="nohace"><summary>¿Y con la clínica abierta?</summary><p>Os avisa y decidís vosotros. Si alguien anula estando vosotros dentro, os lo pasa al WhatsApp de la clínica, os lo deja en la lista y no toca nada.</p></details>
+  <details name="nohace"><summary>¿Coge el teléfono?</summary><p>No. Trabaja en WhatsApp. Las llamadas siguen sonando igual que hoy.</p></details>
+  <details name="nohace"><summary>¿Cuántos huecos va a llenar?</summary><p>Depende de que la gente conteste, y no os voy a dar una cifra que no puedo garantizar. Lo que notáis desde el primer día: los recordatorios dejan de hacerse a mano y el lunes, o la vuelta de un puente, ya no empieza con el WhatsApp lleno.</p></details>
+  <details name="nohace"><summary>¿Da consejo médico?</summary><p>No. Si alguien escribe con dolor, le busca hora cuanto antes: con su fisio, o con quien pueda verle primero si le da igual. El consejo lo da el fisio en consulta.</p></details>
+  <details name="nohace"><summary>¿Y si un paciente manda un audio?</summary><p>No lo escucha. Le pide que, si es para una cita, se lo escriba, y entonces lo resuelve en el momento. El audio os queda en la lista para que lo oigáis al abrir.</p></details>
+  <details name="nohace"><summary>¿Ofrece el mismo hueco a dos personas?</summary><p>Puede ofrecerlo a dos a la vez, pero se lo queda el primero que dice que sí. Al otro le avisa en cuanto se cubre, y no pierde su sitio en la lista.</p></details>
+  <details name="nohace"><summary>¿De quién es el número?</summary><p>De la clínica, a su nombre. Si un día lo dejáis, se queda con vosotros.</p></details>
  </div>
 </section>
 
@@ -792,6 +792,8 @@ document.addEventListener('click',function(e){var a=e.target.closest('a,button,s
 /* el formulario: empezar a rellenarlo (enviarlo ya lo cuenta la app como lead) */
 var f=document.getElementById('f');if(f)f.addEventListener('focusin',function(){ev('form-empieza')});
 })();</script>
+<script>/* «Lo que no hace»: al abrir una pregunta se cierran las demás (name= lo hace solo en los navegadores nuevos; esto, en los demás) */
+document.querySelectorAll('#limites details').forEach(function(d,_,todas){d.addEventListener('toggle',function(){if(d.open)todas.forEach(function(o){if(o!==d)o.open=false})})});</script>
 
 <script>try{var q=new URLSearchParams(location.search).get("soyyo");if(q!==null){q==="no"?localStorage.removeItem("skipgc"):localStorage.setItem("skipgc","t");history.replaceState(null,"",location.pathname+location.hash)}}catch(e){}</script><script data-goatcounter="https://destrabaia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
