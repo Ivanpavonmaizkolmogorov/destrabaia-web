@@ -78,6 +78,8 @@ a{color:inherit}
 .hist p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;margin-bottom:12px}
 .hist .hora{font-stretch:78%;font-weight:800;font-size:clamp(30px,3vw,46px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:22px 0 10px}
 .hist .hora:first-child{margin-top:0}
+.domingo{padding:clamp(8px,2vw,24px) var(--m) clamp(48px,6vw,88px)}
+.domingo .hist{max-width:1240px;margin:0 auto}
 .hist .fin{margin-top:18px;padding-left:14px;border-left:3px solid var(--ocre);font-weight:600}
 .vid{margin:32px 0 0;max-width:300px}
 .vid video{display:block;width:100%;height:auto;background:var(--night)}
@@ -419,7 +421,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <section class="noches" id="noches" aria-labelledby="t-noches">
  <div class="nhd">
   <h2 id="t-noches">Con la clínica cerrada, de verdad</h2>
-  <p>Son historias reales de la clínica donde trabaja el guardia. Sin nombres.</p>
+  <p>Pasó en la clínica donde trabaja el guardia. Sin nombres.</p>
   <figure class="vid"><video src="/video/mientras-dormias.mp4" poster="/video/mientras-dormias.jpg?v=2" controls playsinline preload="none" width="720" height="1280"></video></figure>
  </div>
  <div class="hist">
@@ -431,6 +433,12 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
    <p>Ya tiene una hora guardada para mañana a las 12, con esa fisio. Da las gracias y se despide.</p>
    <p class="fin">Esa noche se acostó sabiendo que al día siguiente alguien la iba a ver. Y en la clínica nadie tuvo que coger el móvil.</p>
   </article>
+ </div>
+</section>
+
+<!-- El domingo: el hueco del martes, antes de la escena del fin de semana (Iván, 6-dic: la página como un fin de semana del dueño). -->
+<section class="domingo" aria-label="Un domingo en la clínica">
+ <div class="hist">
   <article>
    <p class="hora">Viernes, 17:47</p>
    <p>Una paciente busca hora y ninguna le encaja. Se apunta a la lista de espera.</p>
@@ -441,13 +449,6 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
    <p class="hora">19:40</p>
    <p>El guardia se la ofrece a la paciente del viernes. A los tres minutos dice que sí, y se la guarda.</p>
    <p class="fin">Una hora que se habría perdido hasta el lunes tenía dueña antes de la cena del domingo. Y en la clínica nadie tuvo que hacer una sola llamada.</p>
-  </article>
-  <article>
-   <p class="hora">Viernes, 6:46</p>
-   <p>A una madre se le acaba de poner malo el niño, y tiene cita a media mañana. Escribe pidiendo perdón por la hora y por avisar tan tarde.</p>
-   <p class="hora">6:48</p>
-   <p>Ya tiene la cita cambiada al viernes siguiente, con la misma fisio. Y la clínica, al abrir, sabe que esa hora ha quedado libre.</p>
-   <p class="fin">Se quedó con su hijo sin estar pendiente de llamar a las nueve y media. Y la clínica abrió sabiendo ya qué hora tenía libre.</p>
   </article>
  </div>
 </section>
@@ -525,7 +526,7 @@ body.vmovil .night.live .sticky{position:static;height:auto;padding:0}
 <section class="case" id="caso" aria-labelledby="t-caso">
  <h2 id="t-caso">No es un prototipo</h2>
  <div class="body">
-  <p>El Guardia se ha montado dentro de una clínica de fisioterapia, decisión a decisión con sus socios, y atiende allí a pacientes de verdad desde octubre. Lo que veis en esta página es cómo trabaja hoy.</p>
+  <p>El Guardia se ha montado dentro de una clínica de fisioterapia, con sus socios. Las reglas las pusieron ellos: que no escriba nunca en la agenda, que con la clínica abierta solo avise, y que por la mañana deje una lista que se tacha. Desde octubre atiende allí a pacientes de verdad, y lo que veis en esta página es cómo trabaja hoy.</p>
  </div>
 </section>
 
